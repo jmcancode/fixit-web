@@ -1,0 +1,59 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 0 22px;
+  border-radius: var(--r-btn);
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.sm {
+  font-size: 14px;
+  padding: 0 18px;
+}
+.lg {
+  min-height: 52px;
+  font-size: 16px;
+  padding: 0 26px;
+}
+.block {
+  display: flex;
+  width: 100%;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.primary:hover {
+  background: var(--accent-hover);
+}
+
+.outline {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.outline:hover {
+  border-color: var(--text);
+}
+
+/* For the dark header, hero and closing band. */
+.ghostLight {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--ink-text);
+}
+.ghostLight:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

@@ -1,0 +1,47 @@
+.section {
+  padding: 112px 0;
+}
+
+.plain {
+  background: var(--bg);
+}
+.alt {
+  background: var(--bg-alt);
+  border-block: 1px solid var(--line);
+}
+.ink {
+  background: var(--ink);
+  color: var(--ink-text);
+}
+
+.narrow {
+  max-width: 880px;
+}
+
+.head {
+  max-width: 720px;
+  margin-bottom: 56px;
+}
+.title {
+  margin-top: 14px;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.lead {
+  margin-top: 16px;
+  font-size: 17px;
+  color: var(--muted);
+}
+.ink .lead {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding: 72px 0;
+  }
+  .head {
+    margin-bottom: 36px;
+  }
+}

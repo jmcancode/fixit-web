@@ -1,0 +1,21 @@
+.wrap {
+  max-width: 720px;
+  padding-block: 40px;
+}
+.title {
+  margin-top: 16px;
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.sub {
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}

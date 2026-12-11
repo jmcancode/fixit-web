@@ -1,0 +1,318 @@
+{
+  "config": {
+    "brandName": "Fix It San Antonio",
+    "operatedBy": "XTM Construction",
+    "minAppVersion": "1.0.0",
+    "guaranteeDays": 90,
+    "support": {
+      "phone": "210-485-9831",
+      "email": "xtmcon@gmail.com"
+    },
+    "links": {
+      "site": "https://fixitsanantonio.com",
+      "terms": "https://fixitsanantonio.com/terms",
+      "privacy": "https://fixitsanantonio.com/privacy",
+      "deleteAccount": "https://fixitsanantonio.com/delete-account",
+      "xtm": "https://xtm-construction.com",
+      "appStore": null,
+      "playStore": null
+    },
+    "features": {
+      "crewMode": true,
+      "barcodeScan": false,
+      "reopenUnderGuarantee": true
+    },
+    "announcement": null
+  },
+  "checklist": {
+    "title": "What needs fixing at home?",
+    "subtitle": "Check everything that applies to your home.",
+    "threshold": 3,
+    "metMessage": "One plan covers all of it.",
+    "notMetMessage": "Check {remaining} more and a plan makes sense.",
+    "categories": [
+      {
+        "id": "plumbing",
+        "name": "Plumbing",
+        "icon": "drop",
+        "items": [
+          {
+            "id": "leaky-faucet",
+            "label": "Dripping or leaky faucet"
+          },
+          {
+            "id": "slow-drain",
+            "label": "Slow or clogged drain"
+          },
+          {
+            "id": "running-toilet",
+            "label": "Toilet that keeps running"
+          },
+          {
+            "id": "disposal-jammed",
+            "label": "Garbage disposal jammed"
+          }
+        ]
+      },
+      {
+        "id": "walls",
+        "name": "Walls and paint",
+        "icon": "roller",
+        "items": [
+          {
+            "id": "nail-holes",
+            "label": "Nail holes or small dents"
+          },
+          {
+            "id": "cracks",
+            "label": "Cracks or nail pops"
+          },
+          {
+            "id": "scuffs",
+            "label": "Scuffs that need a paint touch-up"
+          }
+        ]
+      },
+      {
+        "id": "electrical",
+        "name": "Electrical",
+        "icon": "bolt",
+        "items": [
+          {
+            "id": "ceiling-fan",
+            "label": "Ceiling fan broken or damaged"
+          },
+          {
+            "id": "light-switch",
+            "label": "Light switch not working"
+          },
+          {
+            "id": "outlet",
+            "label": "Outlet not working"
+          },
+          {
+            "id": "light-fixture",
+            "label": "Light fixture flickering or broken"
+          }
+        ]
+      },
+      {
+        "id": "outside",
+        "name": "Outside",
+        "icon": "house",
+        "items": [
+          {
+            "id": "gutters-clogged",
+            "label": "Gutters clogged with leaves"
+          },
+          {
+            "id": "gutter-sagging",
+            "label": "Loose or sagging gutter"
+          },
+          {
+            "id": "dryer-vent",
+            "label": "Dryer vent not cleaned lately"
+          }
+        ]
+      },
+      {
+        "id": "doors",
+        "name": "Doors and windows",
+        "icon": "door",
+        "items": [
+          {
+            "id": "door-sticks",
+            "label": "Door that sticks or won't latch"
+          },
+          {
+            "id": "lock-hinge",
+            "label": "Broken lock or hinge"
+          },
+          {
+            "id": "window-stuck",
+            "label": "Window won't open or close"
+          },
+          {
+            "id": "screen-seal",
+            "label": "Torn screen or drafty seal"
+          }
+        ]
+      }
+    ]
+  },
+  "plans": {
+    "currency": "usd",
+    "disclaimer": "Plan terms, visit limits and exclusions apply. Not insurance or a home warranty.",
+    "includedInEvery": [
+      "One call. We show up.",
+      "One flat monthly price",
+      "Licensed where required and insured",
+      "90-day workmanship guarantee"
+    ],
+    "tiers": [
+      {
+        "id": "essential",
+        "name": "Essential",
+        "blurb": "For a short list of small fixes.",
+        "priceMonthly": 75,
+        "visitsPerYear": null,
+        "features": [
+          "All five categories covered",
+          "90-day workmanship guarantee"
+        ],
+        "available": true
+      },
+      {
+        "id": "plus",
+        "name": "Plus",
+        "blurb": "For homes that always have something.",
+        "priceMonthly": null,
+        "visitsPerYear": null,
+        "features": [
+          "Everything in Essential"
+        ],
+        "available": false
+      },
+      {
+        "id": "premier",
+        "name": "Premier",
+        "blurb": "For the whole house, all year.",
+        "priceMonthly": null,
+        "visitsPerYear": null,
+        "features": [
+          "Everything in Plus"
+        ],
+        "available": false
+      }
+    ]
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "Is this insurance or a home warranty?",
+        "a": "No. It's a maintenance plan for the small repairs every home collects. Plan terms, visit limits and exclusions apply."
+      },
+      {
+        "q": "What counts as the small stuff?",
+        "a": "Everything on the checklist: drips and clogs, wall and paint touch-ups, fans, switches and outlets, gutters and dryer vents, and doors and windows that stick."
+      },
+      {
+        "q": "How many visits do I get?",
+        "a": "It depends on your plan. [Visit limits by tier.]"
+      },
+      {
+        "q": "Can I cancel?",
+        "a": "[Cancellation terms.]"
+      }
+    ]
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "XTM Construction · San Antonio, TX",
+      "titleLine1": "The small stuff,",
+      "titleLine2": "handled.",
+      "subtitle": "One flat monthly plan for the leaky faucets, sticky doors and flickering lights you keep putting off. You call. We show up.",
+      "primaryCta": "Check my home"
+    },
+    "steps": [
+      {
+        "title": "Check your list",
+        "body": "Go room by room. Three or more checks means a plan fits your home."
+      },
+      {
+        "title": "Pick a plan",
+        "body": "Essential, Plus or Premier. One flat monthly price, starting at $75."
+      },
+      {
+        "title": "Tap or call. We show up.",
+        "body": "Request a fix in the app or call 210-485-9831. An insured XTM crew handles it, licensed where required."
+      }
+    ],
+    "closing": {
+      "titleLine1": "Ready to check",
+      "titleLine2": "them all off?",
+      "body": "Choose Essential, Plus or Premier starting at $75 a month."
+    },
+    "heroMeta": {
+      "priceLabel": "Starting price",
+      "categoriesLabel": "Categories covered",
+      "guaranteeLabel": "Workmanship guarantee",
+      "scrollLabel": "Scroll"
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "statement": "Every home keeps a list. A faucet that drips, a door that sticks, a light that flickers. Fix It is one flat monthly plan that sends an insured XTM crew to clear it, so the list stops following you around."
+    },
+    "covered": {
+      "eyebrow": "What's covered",
+      "title": "Five categories.",
+      "titleEm": "One crew.",
+      "cardCta": "Check these"
+    },
+    "plansSection": {
+      "eyebrow": "Plans",
+      "title": "Pick your",
+      "titleEm": "plan.",
+      "openBadge": "Open now",
+      "soonLabel": "Coming soon",
+      "chooseLabel": "Start with",
+      "closedLabel": "Not open yet",
+      "includedLabel": "Every plan includes"
+    },
+    "crew": {
+      "eyebrow": "Who shows up",
+      "titleLine1": "The same crew as",
+      "titleEm": "XTM Construction.",
+      "lead": "Fix It is run by XTM Construction, a general contractor building in San Antonio for over 20 years. These are recent XTM jobs. See more at",
+      "items": [
+        {
+          "image": "/crew/kitchen-floors.webp",
+          "tag": "Remodel",
+          "title": "Kitchen and floors",
+          "alt": "Remodeled kitchen with a dark island and a glossy marble-look floor"
+        },
+        {
+          "image": "/crew/hardwood-floors.webp",
+          "tag": "Flooring",
+          "title": "Hardwood floors",
+          "alt": "Living room with newly finished hardwood floors"
+        },
+        {
+          "image": "/crew/countertops.webp",
+          "tag": "In progress",
+          "title": "Countertops going in",
+          "alt": "Crew setting a white countertop on a new kitchen island"
+        },
+        {
+          "image": "/crew/lighting.webp",
+          "tag": "Lighting",
+          "title": "Ceiling lights and fan",
+          "alt": "Open-plan room with linear ceiling lights, a ceiling fan and glossy floors"
+        },
+        {
+          "image": "/crew/new-floor.webp",
+          "tag": "Flooring",
+          "title": "New floor going down",
+          "alt": "Empty living room with new wood-look flooring and fresh paint"
+        }
+      ]
+    },
+    "faqSection": {
+      "eyebrow": "FAQ",
+      "title": "Good",
+      "titleEm": "questions.",
+      "lead": "Something we didn't cover? Call and ask."
+    },
+    "start": {
+      "eyebrow": "Get started",
+      "cardEyebrow": "Start your plan",
+      "cardTitle": "One call sets it up.",
+      "cardBody": "We confirm your address, set up your plan and book your first visit.",
+      "priceRowLabel": "Plans from",
+      "guaranteeRowLabel": "Workmanship guarantee",
+      "areaRowLabel": "Service area",
+      "area": "San Antonio, TX",
+      "appSoon": "The Fix It app for iPhone and Android is on the way. Until then, call to start your plan."
+    }
+  }
+}

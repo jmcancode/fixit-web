@@ -1,0 +1,277 @@
+/* Eligibility checklist, styled after XTM's quote wizard
+   (xtmcon-web/src/styles/contact-wizard.css): the stepper track, the service
+   tiles, the primary button. It lives in the hero's .hero-form-card. */
+
+.hero-form-title {
+  font-size: 1.4rem;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+.hero-form-sub {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+
+/* Tabs on a track ----------------------------------------------------------- */
+
+.chk-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--line);
+}
+.chk-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.1rem;
+  color: var(--muted);
+  text-align: center;
+  transition: color 0.2s ease;
+}
+.chk-tab:hover {
+  color: var(--text);
+}
+.chk-tab.is-current {
+  color: var(--text);
+}
+.chk-tab:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.chk-tab-icon {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(var(--tint-rgb), 0.04);
+  border: 1px solid var(--line);
+  color: var(--accent-ink);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.1s ease;
+}
+.chk-tab:active .chk-tab-icon {
+  transform: scale(0.94);
+}
+.chk-tab.is-current .chk-tab-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.chk-tab-count {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-ink);
+  color: var(--bg-elev);
+  font-size: 0.66rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 2px var(--bg-elev);
+}
+.chk-tab-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.25;
+  max-width: 100%;
+}
+/* The bar slides between tabs (shared layout), sitting on the track line. */
+.chk-tab-bar {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: calc(-0.9rem - 2px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* On phones the tab labels go and the current category is named here. */
+.chk-current {
+  display: none;
+  margin-top: 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Items ---------------------------------------------------------------------- */
+
+.chk-viewport {
+  position: relative;
+  margin: 1.1rem -6px 0;
+  padding: 6px;
+  overflow: hidden;
+  overflow: clip;
+}
+.chk-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(68px, auto);
+  gap: 0.6rem;
+  /* Two rows held open so three- and four-item categories match in height. */
+  min-height: calc(68px * 2 + 0.6rem);
+}
+.chk-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.chk-item:hover {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  transform: translateY(-2px);
+}
+/* Feedback on press, before release. */
+.chk-item:active {
+  transform: scale(0.98);
+  transition-duration: 0.1s;
+}
+.chk-item:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.chk-item.is-on {
+  border-color: var(--ring);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+.chk-box {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(var(--tint-rgb), 0.22);
+  display: grid;
+  place-items: center;
+  color: var(--on-accent);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.chk-item.is-on .chk-box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Meter ---------------------------------------------------------------------- */
+
+.chk-meter {
+  margin: 1.2rem 0 1.1rem;
+}
+.chk-meter-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.chk-count {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.chk-count-num {
+  position: relative;
+  display: inline-flex;
+  min-width: 1.4ch;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.chk-count-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.chk-msg {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+.chk-meter.is-met .chk-msg {
+  color: var(--text);
+}
+.chk-track {
+  height: 2px;
+  margin-top: 0.85rem;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.chk-track-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.chk-cta {
+  min-height: 50px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 480px) {
+  .chk-tabs {
+    gap: 0.25rem;
+  }
+  .chk-tab-label {
+    display: none;
+  }
+  .chk-tab-bar {
+    left: 22%;
+    right: 22%;
+  }
+  .chk-current {
+    display: block;
+  }
+  .chk-viewport {
+    margin-top: 0.7rem;
+  }
+  .chk-items {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(54px, auto);
+    min-height: calc(54px * 4 + 0.6rem * 3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chk-item,
+  .chk-tab-icon {
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .chk-item:hover,
+  .chk-item:active {
+    transform: none;
+  }
+}

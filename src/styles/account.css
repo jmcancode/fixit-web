@@ -1,0 +1,694 @@
+/* /account: member sign-in and home. Same page ground as the legal pages,
+   cards in XTM's elevated surface, one accent. */
+
+.acct {
+  min-height: 100vh;
+  padding: 8.5rem 0 6rem;
+  background:
+    radial-gradient(70% 45% at 50% 0%, rgba(var(--accent-rgb), 0.07), transparent 62%),
+    var(--bg);
+}
+
+.acct-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.acct-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.acct:not(.acct--home) .acct-top {
+  align-items: center;
+}
+.acct-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Cards --------------------------------------------------------------------- */
+
+.acct-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  padding: clamp(1.4rem, 3vw, 2rem);
+}
+
+.acct-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+.acct-card-head h3 {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.acct-muted,
+.acct-note,
+.acct-empty {
+  color: var(--text-soft);
+  line-height: 1.6;
+  margin: 0;
+}
+.acct-hint {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.acct-inline-link {
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.acct-inline-link:hover {
+  color: var(--accent-ink-hover);
+}
+
+/* Sign in ------------------------------------------------------------------- */
+
+.acct-auth {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+.acct-auth-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: center;
+}
+.acct-auth-body {
+  text-wrap: balance;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.acct-social {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Apple: black on light, white on dark. Google: white with a hairline on
+   light, #131314 on dark. Both per the providers' button guidelines. */
+.acct-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 1.2rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.25s ease, opacity 0.2s ease;
+}
+.acct-social-btn svg,
+.acct-social-btn .acct-spinner {
+  flex: none;
+}
+.acct-social-btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.98);
+  transition-duration: 0.1s;
+}
+.acct-social-btn:disabled,
+.acct-social-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.acct-social-btn--apple {
+  background: #000;
+  color: #fff;
+}
+.acct-social-btn--apple:hover:not(:disabled) {
+  background: #1d1d1f;
+}
+.acct-social-btn--google {
+  background: #fff;
+  color: #1f1f1f;
+  border-color: #dadce0;
+}
+.acct-social-btn--google:hover:not(:disabled) {
+  background: #f8f9fa;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.18);
+}
+
+:root[data-theme="dark"] .acct-social-btn--apple {
+  background: #fff;
+  color: #000;
+}
+:root[data-theme="dark"] .acct-social-btn--apple:hover:not(:disabled) {
+  background: #e8e8ed;
+}
+:root[data-theme="dark"] .acct-social-btn--google {
+  background: #131314;
+  color: #e3e3e3;
+  border-color: #8e918f;
+}
+:root[data-theme="dark"] .acct-social-btn--google:hover:not(:disabled) {
+  background: #1b1b1c;
+  box-shadow: none;
+}
+
+.acct-divider {
+  margin: 0;
+  text-align: center;
+  color: var(--subtle);
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+}
+
+.acct-link-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+}
+.acct-link-notice p {
+  margin: 0;
+  color: var(--note-ink);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.acct-switch {
+  align-self: center;
+  background: none;
+  border: 0;
+  padding: 0.5rem;
+  min-height: 44px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+.acct-switch:hover {
+  color: var(--accent-ink-hover);
+}
+
+.acct-text-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  cursor: pointer;
+  width: fit-content;
+}
+.acct-text-btn:hover {
+  color: var(--accent-ink-hover);
+}
+.acct-text-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Forms --------------------------------------------------------------------- */
+
+.acct-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.acct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.acct-field > span {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+.acct-field-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.acct-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem; /* 16px keeps iOS from zooming the page on focus */
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.acct-field input:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+.acct-field input:focus {
+  outline: none;
+  background: var(--surface-focus);
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
+}
+.acct-field input:disabled {
+  opacity: 0.6;
+}
+.acct-field--static p {
+  margin: 0;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.acct-field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.acct-form-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+.acct-error,
+.acct-success {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.acct-error {
+  color: #b42318;
+}
+.acct-success {
+  color: #1f7a4d;
+}
+:root[data-theme="dark"] .acct-error {
+  color: #ff8a80;
+}
+:root[data-theme="dark"] .acct-success {
+  color: #6fd3a0;
+}
+
+.acct form .btn[aria-disabled="true"],
+.acct .btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.acct-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: acct-spin 0.7s linear infinite;
+}
+@keyframes acct-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Member home --------------------------------------------------------------- */
+
+.acct-home {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.acct-home-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.acct-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+.acct-requests,
+.acct-skel--wide {
+  grid-column: 1 / -1;
+}
+
+.acct-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+.acct-plan .acct-card-head {
+  width: 100%;
+  margin-bottom: 0.2rem;
+}
+.acct-plan-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.15;
+}
+.acct-plan .btn {
+  margin-top: 0.5rem;
+}
+
+/* Web sign-up: monthly or yearly, then one of the open plans ------------- */
+
+.acct-join {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  width: 100%;
+}
+.acct-seg {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.acct-seg-btn {
+  min-height: 36px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.acct-seg-btn.is-on {
+  background: var(--bg-elev);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--line);
+}
+.acct-seg-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.acct-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.acct-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 64px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-elev);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.acct-option:hover {
+  border-color: var(--ring);
+}
+.acct-option.is-on {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.06);
+}
+.acct-option.is-off {
+  cursor: default;
+  opacity: 0.55;
+}
+.acct-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.acct-option input:focus-visible ~ .acct-option-dot {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.acct-option-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong, var(--muted));
+  transition: border 0.2s ease;
+}
+.acct-option.is-on .acct-option-dot {
+  border: 6px solid var(--accent);
+}
+.acct-option-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.acct-option-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.acct-option-blurb {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.acct-option-price {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.acct-option-price small {
+  margin-left: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.acct-join .btn {
+  margin-top: 0.3rem;
+}
+
+/* Back from Stripe Checkout */
+.acct-arrival .acct-note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.acct-arrival .acct-spinner {
+  flex: none;
+  color: var(--accent-ink);
+}
+
+.acct-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  background: rgba(var(--tint-rgb), 0.06);
+  color: var(--text-soft);
+}
+.acct-pill--good,
+.acct-pill--done {
+  background: rgba(31, 122, 77, 0.12);
+  color: #1f7a4d;
+}
+.acct-pill--warn {
+  background: rgba(181, 107, 0, 0.14);
+  color: #8f5e00;
+}
+.acct-pill--scheduled,
+.acct-pill--on_the_way {
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-ink);
+}
+.acct-pill--canceled {
+  color: var(--muted);
+}
+:root[data-theme="dark"] .acct-pill--good,
+:root[data-theme="dark"] .acct-pill--done {
+  color: #6fd3a0;
+  background: rgba(111, 211, 160, 0.12);
+}
+:root[data-theme="dark"] .acct-pill--warn {
+  color: #f0c36b;
+  background: rgba(240, 195, 107, 0.12);
+}
+
+.acct-req-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.acct-req {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.acct-req:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.acct-req-main,
+.acct-req-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.acct-req-side {
+  align-items: flex-end;
+  text-align: right;
+  flex: none;
+}
+.acct-req-title {
+  font-weight: 600;
+  color: var(--text);
+}
+.acct-req-meta,
+.acct-req-when {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.acct-note-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.acct-delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  width: fit-content;
+  font-size: 0.86rem;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+.acct-delete:hover {
+  color: #b42318;
+}
+
+/* Placeholder while a returning member's account loads. */
+.acct-skel {
+  min-height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+.acct-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(var(--tint-rgb), 0.05) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: acct-shimmer 1.4s var(--ease) infinite;
+}
+@keyframes acct-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 760px) {
+  .acct {
+    padding-top: 7rem;
+  }
+  .acct-grid {
+    grid-template-columns: 1fr;
+  }
+  .acct-field-pair {
+    grid-template-columns: 1fr;
+  }
+  .acct-req {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .acct-req-side {
+    align-items: flex-start;
+    text-align: left;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acct-skel::after {
+    animation: none;
+  }
+  .acct-spinner {
+    animation-duration: 1.6s;
+  }
+}

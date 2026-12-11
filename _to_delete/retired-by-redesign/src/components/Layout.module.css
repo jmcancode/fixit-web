@@ -1,0 +1,23 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.main {
+  flex: 1;
+}
+
+.banner {
+  padding: 10px var(--gutter);
+  text-align: center;
+  font-size: 14px;
+  background: var(--accent);
+  color: #fff;
+}
+.banner a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.warning {
+  background: #8f5e00;
+}

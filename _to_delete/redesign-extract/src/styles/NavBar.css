@@ -1,0 +1,305 @@
+/* Header. Ported from xtm-construction.com (xtmcon-web/src/styles/NavBar.css). */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: background 0.4s ease, backdrop-filter 0.4s ease,
+    border-color 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.nav.is-scrolled,
+.nav.is-open {
+  background: var(--glass);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 1.1rem;
+  transition: padding 0.3s ease;
+}
+.nav.is-scrolled .nav-inner,
+.nav.is-open .nav-inner {
+  padding-block: 0.7rem;
+}
+
+/* XTM logo, a hairline, then the plan's name. */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 44px;
+  color: var(--text);
+}
+.nav-logo {
+  height: 52px;
+  width: auto;
+  filter: var(--logo-filter);
+  transition: height 0.3s ease, filter 0.4s ease;
+}
+.nav.is-scrolled .nav-logo {
+  height: 40px;
+}
+.nav-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--line);
+  background: rgba(var(--tint-rgb), 0.22);
+}
+.nav-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(var(--tint-rgb), 0.78);
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.2rem;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(var(--tint-rgb), 0.78);
+  padding: 0.4rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.nav-link span {
+  display: inline-block;
+  transition: transform 0.4s var(--ease);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: var(--accent-ink);
+  transform-origin: right;
+  transform: scaleX(0);
+  transition: transform 0.45s var(--ease);
+}
+.nav-link:hover {
+  color: var(--text);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform-origin: left;
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* Theme toggle ------------------------------------------------------------- */
+
+.theme-toggle {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease,
+    transform 0.1s ease;
+}
+.theme-toggle:hover {
+  border-color: var(--ring);
+  color: var(--accent-ink);
+}
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+.tt-icon {
+  overflow: visible;
+}
+.tt-core,
+.tt-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tt-core,
+.tt-bite,
+.tt-rays {
+  transition: transform 0.55s var(--ease), opacity 0.35s ease;
+}
+/* Keyed to the page theme, not the local palette, so the icon is right even
+   while the bar borrows dark colours over the hero. */
+:root[data-theme="dark"] .tt-rays {
+  transform: rotate(-90deg) scale(0.4);
+  opacity: 0;
+}
+:root[data-theme="dark"] .tt-core {
+  transform: scale(1.8);
+}
+:root[data-theme="dark"] .tt-bite {
+  transform: translate(-6.5px, 4px);
+}
+
+/* Call and CTA --------------------------------------------------------------- */
+
+.nav-ghost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 0 1rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+.nav-ghost:hover {
+  border-color: var(--ring);
+  color: var(--accent-ink);
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 1.2rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.nav-cta:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  color: var(--on-accent);
+}
+.nav-cta svg {
+  transition: transform 0.25s var(--ease);
+}
+.nav-cta:hover svg {
+  transform: translateX(2px);
+}
+.nav-ghost:active,
+.nav-cta:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+/* Mobile -------------------------------------------------------------------- */
+
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--text);
+}
+.nav-burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  transition: transform 0.3s var(--ease);
+}
+.nav-burger.is-open span:nth-child(1) {
+  transform: translateY(3.5px) rotate(45deg);
+}
+.nav-burger.is-open span:nth-child(2) {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.nav-mobile {
+  display: none;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem var(--gutter) 1.4rem;
+  border-top: 1px solid var(--line);
+  background: var(--glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.nav-mobile-link {
+  display: block;
+  padding: 0.85rem 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+.nav-cta-mobile {
+  margin-top: 0.8rem;
+  align-self: flex-start;
+  min-height: 48px;
+}
+
+@media (max-width: 1100px) {
+  .nav-ghost {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-links,
+  .nav-end {
+    display: none;
+  }
+  .nav-burger {
+    display: flex;
+  }
+  .nav-mobile {
+    display: flex;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-label {
+    letter-spacing: 0.16em;
+  }
+  .nav-logo,
+  .nav.is-scrolled .nav-logo {
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav.is-scrolled,
+  .nav.is-open,
+  .nav-mobile {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

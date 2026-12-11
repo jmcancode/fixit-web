@@ -1,0 +1,82 @@
+/* Fix It San Antonio — design tokens.
+   Copied from xtm-construction.com (xtmcon-web/src/index.css) so the plan reads
+   as XTM: same steel blue, same neutrals, Space Grotesk display over Inter,
+   light and dark mode. */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f4f0;
+  --bg-elev: #ffffff;
+  --bg-alt: #efede8;
+  --bg-deep: #ebe9e3;
+  --surface: #f4f3ef;
+  --line: rgba(20, 23, 28, 0.11);
+  --line-strong: rgba(20, 23, 28, 0.22);
+  --text: #14171c;
+  --text-soft: #3b424b;
+  --muted: #5d6570;
+  --accent: #365077;
+  --accent-hover: #2b4060;
+  --accent-2: #5f84bd;
+  --accent-ink: #365077;
+  --accent-soft: rgba(54, 80, 119, 0.1);
+  --check: #365077;
+  --on-accent: #ffffff;
+  --shadow: 0 1px 2px rgba(20, 23, 28, 0.04), 0 12px 32px -18px rgba(20, 23, 28, 0.18);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0d10;
+  --bg-elev: #14171c;
+  --bg-alt: #0e1115;
+  --bg-deep: #07090b;
+  --surface: #1c2026;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --text: #eef1f4;
+  --text-soft: #c6ccd4;
+  --muted: #9aa3ad;
+  --accent: #365077;
+  --accent-hover: #4a6a9a;
+  --accent-ink: #86a1cb;
+  --accent-soft: rgba(95, 132, 189, 0.16);
+  --check: #5f84bd;
+  --shadow: none;
+}
+
+:root {
+  /* The header, hero and closing band stay dark in both themes, like XTM. */
+  --ink: #0e1115;
+  --ink-text: #eef1f4;
+  --ink-soft: #c6ccd4;
+  --ink-muted: #9aa3ad;
+  --ink-line: rgba(255, 255, 255, 0.16);
+
+  /* Type */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+
+  /* Radius */
+  --r-pill: 999px;
+  --r-btn: 999px;
+  --r-card: 18px;
+  --r-field: 12px;
+
+  /* Spacing scale: 4 · 8 · 12 · 16 · 20 · 24 · 32 · 48 · 64 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 48px;
+  --s-12: 64px;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --tap: 44px; /* minimum target size (Fitts's law, WCAG 2.5.5) */
+}

@@ -1,0 +1,139 @@
+.card {
+  flex: 1 1 400px;
+  max-width: 440px;
+  min-width: 0;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--text);
+  box-shadow: 0 32px 64px -28px rgba(0, 0, 0, 0.55);
+}
+
+.title {
+  font-size: 24px;
+}
+.sub {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.chipActive {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.chipCount {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.chipActive .chipCount {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: var(--r-field);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  text-align: left;
+  transition: border-color 0.15s;
+}
+.itemOn {
+  border-color: var(--check);
+}
+.box {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.itemOn .box {
+  background: var(--check);
+  border-color: var(--check);
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.count {
+  min-width: 30px;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+}
+.meterBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bars {
+  display: flex;
+  gap: 6px;
+}
+.bars span {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--line-strong);
+  transition: background 0.2s;
+}
+.bars .barOn {
+  background: var(--check);
+}
+.msg {
+  font-size: 14px;
+  color: var(--text-soft);
+}

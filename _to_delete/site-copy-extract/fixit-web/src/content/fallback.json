@@ -1,0 +1,497 @@
+{
+  "config": {
+    "brandName": "Fix It San Antonio",
+    "operatedBy": "XTM Construction",
+    "minAppVersion": "1.0.0",
+    "guaranteeDays": 90,
+    "support": {
+      "phone": "210-485-9831",
+      "email": "xtmcon@gmail.com"
+    },
+    "links": {
+      "site": "https://fixitsanantonio.com",
+      "terms": "https://fixitsanantonio.com/terms",
+      "privacy": "https://fixitsanantonio.com/privacy",
+      "deleteAccount": "https://fixitsanantonio.com/delete-account",
+      "xtm": "https://xtm-construction.com",
+      "appStore": null,
+      "playStore": null
+    },
+    "features": {
+      "crewMode": true,
+      "barcodeScan": false,
+      "reopenUnderGuarantee": true
+    },
+    "announcement": null
+  },
+  "checklist": {
+    "title": "What needs fixing at home?",
+    "subtitle": "Check everything that applies to your home.",
+    "threshold": 3,
+    "metMessage": "One plan covers all of it.",
+    "notMetMessage": "Check {remaining} more and a plan makes sense.",
+    "categories": [
+      {
+        "id": "plumbing",
+        "name": "Plumbing",
+        "icon": "drop",
+        "items": [
+          {
+            "id": "leaky-faucet",
+            "label": "Dripping or leaky faucet"
+          },
+          {
+            "id": "slow-drain",
+            "label": "Slow or clogged drain"
+          },
+          {
+            "id": "running-toilet",
+            "label": "Toilet that keeps running"
+          },
+          {
+            "id": "disposal-jammed",
+            "label": "Garbage disposal jammed"
+          }
+        ]
+      },
+      {
+        "id": "walls",
+        "name": "Walls and paint",
+        "icon": "roller",
+        "items": [
+          {
+            "id": "nail-holes",
+            "label": "Nail holes or small dents"
+          },
+          {
+            "id": "cracks",
+            "label": "Cracks or nail pops"
+          },
+          {
+            "id": "scuffs",
+            "label": "Scuffs that need a paint touch-up"
+          }
+        ]
+      },
+      {
+        "id": "electrical",
+        "name": "Electrical",
+        "icon": "bolt",
+        "items": [
+          {
+            "id": "ceiling-fan",
+            "label": "Ceiling fan broken or damaged"
+          },
+          {
+            "id": "light-switch",
+            "label": "Light switch not working"
+          },
+          {
+            "id": "outlet",
+            "label": "Outlet not working"
+          },
+          {
+            "id": "light-fixture",
+            "label": "Light fixture flickering or broken"
+          }
+        ]
+      },
+      {
+        "id": "outside",
+        "name": "Outside",
+        "icon": "house",
+        "items": [
+          {
+            "id": "gutters-clogged",
+            "label": "Gutters clogged with leaves"
+          },
+          {
+            "id": "gutter-sagging",
+            "label": "Loose or sagging gutter"
+          },
+          {
+            "id": "dryer-vent",
+            "label": "Dryer vent not cleaned lately"
+          }
+        ]
+      },
+      {
+        "id": "doors",
+        "name": "Doors and windows",
+        "icon": "door",
+        "items": [
+          {
+            "id": "door-sticks",
+            "label": "Door that sticks or won't latch"
+          },
+          {
+            "id": "lock-hinge",
+            "label": "Broken lock or hinge"
+          },
+          {
+            "id": "window-stuck",
+            "label": "Window won't open or close"
+          },
+          {
+            "id": "screen-seal",
+            "label": "Torn screen or drafty seal"
+          }
+        ]
+      }
+    ]
+  },
+  "plans": {
+    "currency": "usd",
+    "disclaimer": "Plan terms, visit limits and exclusions apply. Not insurance or a home warranty.",
+    "includedInEvery": [
+      "One call. We show up.",
+      "One flat monthly price",
+      "Licensed where required and insured",
+      "90-day workmanship guarantee"
+    ],
+    "tiers": [
+      {
+        "id": "essential",
+        "name": "Essential",
+        "blurb": "For a short list of small fixes.",
+        "priceMonthly": 75,
+        "visitsPerYear": null,
+        "features": [
+          "All five categories covered",
+          "90-day workmanship guarantee"
+        ],
+        "available": true
+      },
+      {
+        "id": "plus",
+        "name": "Plus",
+        "blurb": "For homes that always have something.",
+        "priceMonthly": null,
+        "visitsPerYear": null,
+        "features": [
+          "Everything in Essential"
+        ],
+        "available": false
+      },
+      {
+        "id": "premier",
+        "name": "Premier",
+        "blurb": "For the whole house, all year.",
+        "priceMonthly": null,
+        "visitsPerYear": null,
+        "features": [
+          "Everything in Plus"
+        ],
+        "available": false
+      }
+    ]
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "Is this insurance or a home warranty?",
+        "a": "No. It's a maintenance plan for the small repairs every home collects. Plan terms, visit limits and exclusions apply."
+      },
+      {
+        "q": "What counts as the small stuff?",
+        "a": "Everything on the checklist: drips and clogs, wall and paint touch-ups, fans, switches and outlets, gutters and dryer vents, and doors and windows that stick."
+      },
+      {
+        "q": "Who does the work?",
+        "a": "An insured XTM Construction crew, licensed where the work requires it. The same crew that builds and remodels homes across San Antonio."
+      },
+      {
+        "q": "How many visits do I get?",
+        "a": "It depends on your plan. Call {phone} and we'll walk you through the limits before you sign up."
+      },
+      {
+        "q": "What if a fix doesn't hold?",
+        "a": "If something we fixed fails within {days} days because of our work, we come back and fix it again at no charge."
+      },
+      {
+        "q": "Can I cancel?",
+        "a": "Yes. Call {phone} or email {email} and we'll take care of it. The plan terms have the details."
+      }
+    ]
+  },
+  "landing": {
+    "nav": {
+      "label": "Home Plan",
+      "howLink": "How it works",
+      "coveredLink": "What's covered",
+      "plansLink": "Plans",
+      "faqLink": "FAQ",
+      "callLabel": "Call {phone}"
+    },
+    "hero": {
+      "eyebrow": "XTM Construction · San Antonio, TX",
+      "titleLine1": "The small stuff,",
+      "titleLine2": "handled.",
+      "subtitle": "One flat monthly plan for the leaky faucets, sticky doors and flickering lights you keep putting off. You call. We show up.",
+      "primaryCta": "Check my home"
+    },
+    "heroMeta": {
+      "priceValue": "{price}/mo",
+      "priceLabel": "Starting price",
+      "categoriesLabel": "Categories covered",
+      "guaranteeValue": "{days} days",
+      "guaranteeLabel": "Workmanship guarantee",
+      "scrollLabel": "Scroll"
+    },
+    "checklistCard": {
+      "countLabel": "checked",
+      "cta": "See plans"
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "statement": "Every home keeps a list. A faucet that drips, a door that sticks, a light that flickers. Fix It is one flat monthly plan that sends an insured XTM crew to clear it, so the list stops following you around."
+    },
+    "steps": [
+      {
+        "title": "Check your list",
+        "body": "Go room by room and tick what needs fixing. {threshold} or more checks means a plan fits your home."
+      },
+      {
+        "title": "Pick a plan",
+        "body": "One flat monthly price, starting at {price}."
+      },
+      {
+        "title": "Tap or call. We show up.",
+        "body": "Request a fix in the app or call {phone}. An insured XTM crew handles it, licensed where the work requires it."
+      }
+    ],
+    "covered": {
+      "eyebrow": "What's covered",
+      "title": "{categories} categories.",
+      "titleEm": "One crew.",
+      "cardCta": "Open in checklist"
+    },
+    "plansSection": {
+      "eyebrow": "Plans",
+      "title": "Pick your",
+      "titleEm": "plan.",
+      "openBadge": "Open now",
+      "soonLabel": "Coming soon",
+      "perMonth": "/ month",
+      "visitsLine": "{count} service visits a year",
+      "chooseCta": "Start with {plan}",
+      "closedLabel": "Not open yet",
+      "includedLabel": "Every plan includes"
+    },
+    "crew": {
+      "eyebrow": "Who shows up",
+      "titleLine1": "The same crew as",
+      "titleEm": "XTM Construction.",
+      "lead": "Fix It is run by XTM Construction, a general contractor building in San Antonio for over 20 years. These are recent XTM jobs.",
+      "linkLabel": "See more at xtm-construction.com",
+      "items": [
+        {
+          "image": "/crew/kitchen-floors.webp",
+          "tag": "Remodel",
+          "title": "Kitchen and floors",
+          "alt": "Remodeled kitchen with a dark island and a glossy marble-look floor"
+        },
+        {
+          "image": "/crew/hardwood-floors.webp",
+          "tag": "Flooring",
+          "title": "Hardwood floors",
+          "alt": "Living room with newly finished hardwood floors"
+        },
+        {
+          "image": "/crew/countertops.webp",
+          "tag": "In progress",
+          "title": "Countertops going in",
+          "alt": "Crew setting a white countertop on a new kitchen island"
+        },
+        {
+          "image": "/crew/lighting.webp",
+          "tag": "Lighting",
+          "title": "Ceiling lights and fan",
+          "alt": "Open-plan room with linear ceiling lights, a ceiling fan and glossy floors"
+        },
+        {
+          "image": "/crew/new-floor.webp",
+          "tag": "Flooring",
+          "title": "New floor going down",
+          "alt": "Empty living room with new wood-look flooring and fresh paint"
+        }
+      ]
+    },
+    "faqSection": {
+      "eyebrow": "FAQ",
+      "title": "Good",
+      "titleEm": "questions.",
+      "lead": "Still wondering about something? Call and ask."
+    },
+    "closing": {
+      "titleLine1": "Ready to check",
+      "titleLine2": "them all off?",
+      "body": "Plans start at {price} a month. One call gets you set up."
+    },
+    "start": {
+      "eyebrow": "Get started",
+      "phoneLabel": "Phone",
+      "emailLabel": "Email",
+      "operatorLabel": "Run by",
+      "cardEyebrow": "Start your plan",
+      "cardTitle": "One call sets it up.",
+      "cardBody": "We confirm your address, set up your plan and book your first visit.",
+      "priceRowLabel": "Plans from",
+      "priceRowValue": "{price} a month",
+      "guaranteeRowLabel": "Workmanship guarantee",
+      "guaranteeRowValue": "{days} days",
+      "areaRowLabel": "Service area",
+      "area": "San Antonio, TX",
+      "callCta": "Call {phone}",
+      "emailCta": "Email us",
+      "appStoreCta": "App Store",
+      "playStoreCta": "Google Play",
+      "appSoon": "The Fix It app for iPhone and Android is on the way. Until then, call to start your plan."
+    },
+    "footer": {
+      "blurb": "{brand} is a home maintenance plan from {operator}, general contracting for homes and businesses in San Antonio.",
+      "planHeading": "The plan",
+      "contactHeading": "Contact",
+      "xtmHeading": "XTM Construction",
+      "xtmSiteLink": "xtm-construction.com",
+      "xtmServicesLink": "All XTM services",
+      "area": "San Antonio, TX",
+      "termsLink": "Plan terms",
+      "privacyLink": "Privacy policy",
+      "deleteLink": "Delete account",
+      "rights": "© {year} {operator}. All rights reserved.",
+      "badge": "Licensed & Insured · San Antonio, TX"
+    },
+    "notFound": {
+      "eyebrow": "404",
+      "title": "This page needs a fix.",
+      "titleEm": "The rest of the site doesn't.",
+      "summary": "The link may be old or mistyped. Start with the checklist, or give us a call.",
+      "callCta": "Call {phone}"
+    },
+    "seo": {
+      "home": {
+        "title": "{brand} · Home maintenance plans by {operator}",
+        "description": "One flat monthly plan for leaky faucets, sticky doors, flickering lights and clogged gutters in San Antonio. Check your home in a minute. Plans from {price} a month."
+      },
+      "terms": {
+        "name": "Plan terms",
+        "title": "Plan terms · {brand}",
+        "description": "The terms of the {brand} home maintenance plans: what's covered, visits, billing and the workmanship guarantee."
+      },
+      "privacy": {
+        "name": "Privacy policy",
+        "title": "Privacy policy · {brand}",
+        "description": "What {brand} and {operator} collect through the app and this site, why, and how to have it deleted."
+      },
+      "deleteAccount": {
+        "name": "Delete your account",
+        "title": "Delete your account · {brand}",
+        "description": "How to delete your {brand} account and the data that goes with it, in the app or by request."
+      },
+      "notFound": {
+        "title": "Page not found · {brand}"
+      }
+    }
+  },
+  "legal": {
+    "backLabel": "Home Plan",
+    "updatedLabel": "Last updated",
+    "plansLine": "**{plan}:** {planPrice} a month. {planBlurb}",
+    "terms": {
+      "eyebrow": "Legal",
+      "title": "Plan",
+      "titleEm": "terms.",
+      "summary": "How the {brand} plan works: what it covers, visits, the guarantee and billing.",
+      "updated": "December 9, 2026",
+      "sections": [
+        {
+          "heading": "The plan",
+          "body": "{brand} is a home maintenance plan provided by {operator}. It covers the small repairs every home collects. It is not insurance and it is not a home warranty.\n\n{plans}"
+        },
+        {
+          "heading": "What's covered",
+          "body": "Work in these categories: {categoryNames}. {disclaimer}"
+        },
+        {
+          "heading": "Requests and visits",
+          "body": "Request a fix in the app or by calling {phone}. We confirm a visit time with you. The crew is insured and licensed where the work requires it."
+        },
+        {
+          "heading": "Workmanship guarantee",
+          "body": "If something we fixed fails within {days} days because of our work, we come back and fix it again at no charge."
+        },
+        {
+          "heading": "Billing",
+          "body": "Plans are billed monthly at the price shown when you sign up. To cancel, email [{email}](mailto:{email}) or call {phone}."
+        },
+        {
+          "heading": "Your account",
+          "body": "You can delete your account at any time. See [Delete your account](/delete-account). How we handle your information is in the [privacy policy](/privacy)."
+        }
+      ]
+    },
+    "privacy": {
+      "eyebrow": "Legal",
+      "title": "Privacy",
+      "titleEm": "policy.",
+      "summary": "What the {brand} app and this website collect, why, and how to delete it.",
+      "updated": "December 9, 2026",
+      "sections": [
+        {
+          "heading": "Who we are",
+          "body": "{brand} is a home maintenance plan run by {operator}, a general contractor in San Antonio, Texas. This policy covers the {brand} app and this website. Questions go to [{email}](mailto:{email})."
+        },
+        {
+          "heading": "What we collect",
+          "body": "- **Your account:** name, email address and phone number.\n- **Your home:** the service address, access notes (gate codes, pets, parking) and any details you add so the crew comes prepared.\n- **Your requests:** what needs fixing, the room, your notes, your preferred time window and the photos you attach.\n- **Visit reports:** the crew's before and after photos, the materials used, their notes and the rating you give.\n- **Notifications:** a device token so we can send push notifications, and your notification settings.\n\nThe eligibility checklist on this website runs in your browser. Nothing you check here is sent to us."
+        },
+        {
+          "heading": "How we use it",
+          "body": "To schedule and carry out the work you request, to tell you when a crew is on the way and when a job is done, to keep a record of the work on your home, and to answer you when you contact us. We do not sell your information or use it for advertising."
+        },
+        {
+          "heading": "Where it is kept",
+          "body": "Account sign-in, your records and your photos are stored with Google Firebase (Firebase Authentication, Cloud Firestore and Cloud Storage). Photos are private and can only be opened by you and our crew through short-lived links."
+        },
+        {
+          "heading": "Your {operator} login",
+          "body": "{brand} uses the same login as xtm-construction.com. If you have an account there, you can sign in to the app with it, and deleting your {brand} account deletes that login too."
+        },
+        {
+          "heading": "Deleting your data",
+          "body": "You can delete your account and everything listed above from the app at any time. See [Delete your account](/delete-account) for the steps, or email us and we will do it for you."
+        },
+        {
+          "heading": "Children",
+          "body": "{brand} is for homeowners and is not directed at children under 13. We do not knowingly collect information from them."
+        },
+        {
+          "heading": "Changes",
+          "body": "If we change this policy we will update the date above, and tell you in the app if the change is significant."
+        }
+      ]
+    },
+    "deleteAccount": {
+      "eyebrow": "Account",
+      "title": "Delete your",
+      "titleEm": "account.",
+      "summary": "You can delete your {brand} account and its data at any time.",
+      "sections": [
+        {
+          "heading": "In the app",
+          "body": "1. Open the {brand} app and sign in.\n2. Go to **Account**, then **Delete account**.\n3. Confirm. You are signed out and the account is gone."
+        },
+        {
+          "heading": "What gets deleted",
+          "body": "- Your profile: name, email and phone number\n- Your home details and access notes\n- Every request, its photos, and the crew's visit reports\n- Your login, which you also use on xtm-construction.com\n\nDeletion is immediate and can't be undone."
+        }
+      ],
+      "calloutHeading": "No longer have the app?",
+      "calloutBody": "Email us from the address on your account and we'll delete it for you, then confirm by email once it's done.",
+      "calloutCta": "Email {email}",
+      "emailSubject": "Delete my {brand} account",
+      "emailBody": "Please delete my {brand} account.\n\nEmail on the account:\nName:"
+    }
+  }
+}

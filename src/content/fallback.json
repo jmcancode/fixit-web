@@ -1,0 +1,868 @@
+{
+  "config": {
+    "brandName": "Fix It San Antonio",
+    "operatedBy": "XTM Construction",
+    "minAppVersion": "1.0.0",
+    "latestAppVersion": {
+      "ios": null,
+      "android": null
+    },
+    "guaranteeDays": 90,
+    "support": {
+      "phone": "210-485-9831",
+      "email": "xtmcon@gmail.com"
+    },
+    "links": {
+      "site": "https://fixitsanantonio.com",
+      "terms": "https://fixitsanantonio.com/terms",
+      "privacy": "https://fixitsanantonio.com/privacy",
+      "deleteAccount": "https://fixitsanantonio.com/delete-account",
+      "xtm": "https://xtm-construction.com",
+      "appStore": null,
+      "playStore": null
+    },
+    "features": {
+      "crewMode": true,
+      "barcodeScan": false,
+      "reopenUnderGuarantee": true
+    },
+    "announcement": null,
+    "scheduling": {
+      "timezone": "America/Chicago",
+      "workDays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "daysAhead": 14,
+      "windows": [
+        {
+          "id": "w0800",
+          "label": "8 to 10 AM",
+          "start": "08:00",
+          "end": "10:00"
+        },
+        {
+          "id": "w1000",
+          "label": "10 AM to 12",
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "id": "w1300",
+          "label": "1 to 3 PM",
+          "start": "13:00",
+          "end": "15:00"
+        },
+        {
+          "id": "w1500",
+          "label": "3 to 5 PM",
+          "start": "15:00",
+          "end": "17:00"
+        }
+      ]
+    }
+  },
+  "checklist": {
+    "title": "What does your home need?",
+    "subtitle": "Tick what keeps coming back. One-time fixes get a quote for your first visit.",
+    "threshold": 3,
+    "metMessage": "A plan covers this every year.",
+    "notMetMessage": "Check {remaining} more and a plan makes sense.",
+    "categories": [
+      {
+        "id": "plumbing",
+        "name": "Plumbing",
+        "icon": "drop",
+        "items": [
+          {
+            "id": "leaky-faucet",
+            "label": "Dripping or leaky faucet",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "slow-drain",
+            "label": "Slow or clogged drain",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "running-toilet",
+            "label": "Toilet that keeps running",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "disposal-jammed",
+            "label": "Garbage disposal jammed",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "water-heater-flush",
+            "label": "Water heater not flushed this year",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "faucet-covers",
+            "label": "Outdoor faucets not covered before a freeze",
+            "kind": "repeat",
+            "estimate": 125
+          }
+        ]
+      },
+      {
+        "id": "walls",
+        "name": "Walls and paint",
+        "icon": "roller",
+        "items": [
+          {
+            "id": "nail-holes",
+            "label": "Nail holes or small dents",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "cracks",
+            "label": "Cracks or nail pops",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "scuffs",
+            "label": "Scuffs that need a paint touch-up",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "caulk",
+            "label": "Cracked caulk around tubs or sinks",
+            "kind": "repeat",
+            "estimate": 125
+          }
+        ]
+      },
+      {
+        "id": "electrical",
+        "name": "Electrical",
+        "icon": "bolt",
+        "items": [
+          {
+            "id": "ceiling-fan",
+            "label": "Ceiling fan broken or damaged",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "light-switch",
+            "label": "Light switch not working",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "outlet",
+            "label": "Outlet not working",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "light-fixture",
+            "label": "Light fixture flickering or broken",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "detectors",
+            "label": "Smoke or CO detectors not tested lately",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "gfci-test",
+            "label": "GFCI outlets not tested lately",
+            "kind": "repeat",
+            "estimate": 125
+          }
+        ]
+      },
+      {
+        "id": "outside",
+        "name": "Seasonal upkeep",
+        "icon": "house",
+        "items": [
+          {
+            "id": "gutters-clogged",
+            "label": "Gutters clogged with leaves",
+            "kind": "repeat",
+            "estimate": 200
+          },
+          {
+            "id": "gutter-sagging",
+            "label": "Loose or sagging gutter",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "dryer-vent",
+            "label": "Dryer vent not cleaned lately",
+            "kind": "repeat",
+            "estimate": 100
+          },
+          {
+            "id": "ac-filter",
+            "label": "AC filter or drain line overdue",
+            "kind": "repeat",
+            "estimate": 125
+          }
+        ]
+      },
+      {
+        "id": "doors",
+        "name": "Doors and windows",
+        "icon": "door",
+        "items": [
+          {
+            "id": "door-sticks",
+            "label": "Door that sticks or won't latch",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "lock-hinge",
+            "label": "Broken lock or hinge",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "window-stuck",
+            "label": "Window won't open or close",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "screen-seal",
+            "label": "Drafty door or window seal",
+            "kind": "repeat",
+            "estimate": 125
+          },
+          {
+            "id": "torn-screen",
+            "label": "Torn window screen",
+            "kind": "once",
+            "estimate": null
+          },
+          {
+            "id": "garage-door",
+            "label": "Garage door noisy or not safety-tested",
+            "kind": "repeat",
+            "estimate": 125
+          }
+        ]
+      }
+    ],
+    "onceMessage": "We quote one-time fixes for your first visit, at your member rate.",
+    "valueMessage": "Booked one at a time, that list runs about {total} a year.",
+    "onceTag": "One-time fix"
+  },
+  "plans": {
+    "currency": "usd",
+    "disclaimer": "Plan terms, visit limits and exclusions apply. Not insurance or a home warranty.",
+    "includedInEvery": [
+      "One call. We show up.",
+      "One flat monthly price",
+      "Licensed where required and insured",
+      "90-day workmanship guarantee"
+    ],
+    "tiers": [
+      {
+        "id": "essential",
+        "name": "Essential",
+        "blurb": "For a short list of small fixes.",
+        "priceMonthly": 75,
+        "priceAnnual": 900,
+        "maintenanceVisitsPerYear": 2,
+        "maintenanceHoursPerVisit": 2,
+        "repairVisitsPerYear": 2,
+        "laborHoursPerVisit": 1.5,
+        "emergencyResponseHours": 24,
+        "emergencyResponseText": null,
+        "outsideWorkDiscountPercent": 10,
+        "features": [
+          "All five categories covered",
+          "90-day workmanship guarantee"
+        ],
+        "available": true,
+        "visitsPerYear": 4
+      },
+      {
+        "id": "plus",
+        "name": "Plus",
+        "blurb": "For homes that always have something.",
+        "priceMonthly": 100,
+        "priceAnnual": 1200,
+        "maintenanceVisitsPerYear": 2,
+        "maintenanceHoursPerVisit": 2.5,
+        "repairVisitsPerYear": 4,
+        "laborHoursPerVisit": 2,
+        "emergencyResponseHours": 12,
+        "emergencyResponseText": null,
+        "outsideWorkDiscountPercent": 15,
+        "features": [
+          "Everything in Essential"
+        ],
+        "available": true,
+        "visitsPerYear": 6
+      },
+      {
+        "id": "premier",
+        "name": "Premier",
+        "blurb": "For the whole house, all year.",
+        "priceMonthly": 149,
+        "priceAnnual": 1788,
+        "maintenanceVisitsPerYear": 4,
+        "maintenanceHoursPerVisit": 2.5,
+        "repairVisitsPerYear": 6,
+        "laborHoursPerVisit": 2,
+        "emergencyResponseHours": null,
+        "emergencyResponseText": "Same day",
+        "outsideWorkDiscountPercent": 20,
+        "features": [
+          "Everything in Plus"
+        ],
+        "available": true,
+        "visitsPerYear": 10
+      }
+    ],
+    "serviceLimits": [
+      {
+        "id": "plumbing",
+        "service": "Faucets and drains",
+        "limit": "Up to 2 fixtures"
+      },
+      {
+        "id": "drywall",
+        "service": "Drywall patches",
+        "limit": "Up to 2 patches, each no larger than 24 inches"
+      },
+      {
+        "id": "paint",
+        "service": "Paint touch-ups",
+        "limit": "Up to 250 square feet, with up to 1 gallon of paint included"
+      },
+      {
+        "id": "electrical",
+        "service": "Light fixtures, fans, switches and outlets",
+        "limit": "Up to 2 items. The homeowner supplies the fixture or fan, or it's billed at cost"
+      },
+      {
+        "id": "gutters",
+        "service": "Gutter cleaning",
+        "limit": "The whole house on single-story homes, one cleaning a year"
+      },
+      {
+        "id": "dryer-vent",
+        "service": "Dryer vent cleaning",
+        "limit": "One cleaning a year"
+      },
+      {
+        "id": "doors-windows",
+        "service": "Doors and windows",
+        "limit": "Up to 1 item. Hardware is billed at cost"
+      }
+    ],
+    "outsideWork": {
+      "hourlyRate": 125,
+      "partsMarkupPercent": 2.5,
+      "tripFee": 25,
+      "afterHoursFee": 80
+    },
+    "notIncluded": [
+      "Problems that existed before your plan started. We quote those at your member rate",
+      "Large jobs: drywall damage bigger than 12 by 12 inches, full-room or exterior painting, rewiring, re-piping, and replacing water heaters, panels, windows or doors",
+      "Main line, sewer, septic or well work, and clogs past the first accessible cleanout",
+      "Mold, asbestos, lead paint, pests, or wiring that needs an upgrade",
+      "Storm, fire, flood or freeze damage normally covered by homeowner's insurance",
+      "Misuse, neglect, or damage caused by others",
+      "Code upgrades and permits",
+      "Work at heights or in conditions we judge unsafe, including roofs and gutters over 16 feet",
+      "Parts, fixtures and materials, which we quote before we buy"
+    ],
+    "agreement": {
+      "termMonths": 12,
+      "renewalNoticeDays": 30,
+      "graceDays": 10,
+      "priceNoticeDays": 30,
+      "lateCancelHours": 24,
+      "damageDays": 7,
+      "liabilityMonths": 12,
+      "coolingOffDays": 3,
+      "cancelNoticeDays": 30,
+      "ourNoticeDays": 30,
+      "cureDays": 10,
+      "disputeDays": 30
+    }
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "Is this insurance or a home warranty?",
+        "a": "No. It's a maintenance plan for the small repairs every home collects. Plan terms, visit limits and exclusions apply."
+      },
+      {
+        "q": "What counts as the small stuff?",
+        "a": "Everything on the checklist: drips, clogs and water heater care, wall and paint touch-ups, fans, switches, outlets and detectors, gutters, dryer vents and AC filters, and doors and windows that stick."
+      },
+      {
+        "q": "Who does the work?",
+        "a": "An insured XTM Construction crew, licensed where the work requires it. The same crew that builds and remodels homes across San Antonio."
+      },
+      {
+        "q": "How many visits do I get?",
+        "a": "It depends on your plan. [Visit limits by tier.]"
+      },
+      {
+        "q": "What happens on the first visit?",
+        "a": "It's your first seasonal visit and a walkthrough of your home. We note filter sizes, detectors, fixtures and gutters so later visits come prepared, and quote anything that's already broken at your member rate. Repair visits start after it."
+      },
+      {
+        "q": "What isn't covered?",
+        "a": "Big jobs, hazards like mold or asbestos, storm and flood damage, and parts and materials. Problems that were there before you joined aren't part of the plan either; we quote those on your first visit. Work outside the plan is always quoted first, at {hourlyRate} an hour less your plan's discount."
+      },
+      {
+        "q": "What if a fix doesn't hold?",
+        "a": "If something we fixed fails within {days} days because of our work, we come back and fix it again at no charge."
+      },
+      {
+        "q": "Can I cancel?",
+        "a": "[Cancellation terms.]"
+      }
+    ]
+  },
+  "landing": {
+    "nav": {
+      "label": "Home Plan",
+      "howLink": "How it works",
+      "coveredLink": "What's covered",
+      "plansLink": "Plans",
+      "faqLink": "FAQ",
+      "callLabel": "Call {phone}"
+    },
+    "hero": {
+      "eyebrow": "XTM Construction · San Antonio, TX",
+      "titleLine1": "The small stuff,",
+      "titleLine2": "handled.",
+      "subtitle": "One flat monthly plan for the leaky faucets, sticky doors and flickering lights you keep putting off. You call. We show up.",
+      "primaryCta": "Check my home"
+    },
+    "heroMeta": {
+      "priceValue": "{price}/mo",
+      "priceLabel": "Starting price",
+      "categoriesLabel": "Categories covered",
+      "guaranteeValue": "{days} days",
+      "guaranteeLabel": "Workmanship guarantee",
+      "scrollLabel": "Scroll"
+    },
+    "checklistCard": {
+      "countLabel": "toward a plan",
+      "cta": "See plans"
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "statement": "Every home keeps a list. A faucet that drips, a door that sticks, a light that flickers. Fix It is one flat monthly plan that sends an insured XTM crew to clear it, so the list stops following you around."
+    },
+    "steps": [
+      {
+        "title": "Check your list",
+        "body": "Go room by room. Three or more checks means a plan fits your home."
+      },
+      {
+        "title": "Pick a plan",
+        "body": "Essential, Plus or Premier. One flat monthly price, starting at $75."
+      },
+      {
+        "title": "Tap or call. We show up.",
+        "body": "Request a fix in the app or call 210-485-9831. An insured XTM crew handles it, licensed where required."
+      }
+    ],
+    "covered": {
+      "eyebrow": "What's covered",
+      "title": "{categories} categories.",
+      "titleEm": "One crew.",
+      "cardCta": "Open in checklist"
+    },
+    "plansSection": {
+      "eyebrow": "Plans",
+      "title": "Pick your",
+      "titleEm": "plan.",
+      "openBadge": "Open now",
+      "soonLabel": "Coming soon",
+      "perMonth": "/ month",
+      "visitsLine": "{count} service visits a year",
+      "chooseCta": "Start with {plan}",
+      "closedLabel": "Not open yet",
+      "includedLabel": "Every plan includes",
+      "maintenanceLabel": "Seasonal visits a year",
+      "repairLabel": "Repair visits a year",
+      "emergencyLabel": "Emergency response",
+      "emergencyValue": "{count} hr target",
+      "discountLabel": "Off work outside the plan",
+      "discountValue": "{count}%",
+      "detailsToggle": "Limits, exclusions and rates",
+      "limitsLabel": "Limits per visit",
+      "notIncludedLabel": "Not included",
+      "outsideLabel": "Work outside the plan",
+      "outsideLabor": "{hourlyRate} an hour of labor, less your plan discount",
+      "outsideParts": "Parts and materials at cost plus {partsMarkup}",
+      "outsideAfterHours": "{afterHoursFee} for an after-hours or emergency visit",
+      "outsideTrip": "{tripFee} trip fee for a missed visit",
+      "outsideNote": "Quoted first. Nothing outside the plan starts until you approve the estimate.",
+      "annualLine": "or {annual} a year, paid up front",
+      "visitValue": "{count}, up to {hours} hr each",
+      "visitsNote": "Seasonal visits are booked with you. Repair visits unlock a quarter at a time through your plan year."
+    },
+    "crew": {
+      "eyebrow": "Who shows up",
+      "titleLine1": "The same crew as",
+      "titleEm": "XTM Construction.",
+      "lead": "Fix It is run by XTM Construction, a general contractor building in San Antonio for over 20 years. These are recent XTM jobs.",
+      "linkLabel": "See more at xtm-construction.com",
+      "items": [
+        {
+          "image": "/crew/kitchen-floors.webp",
+          "tag": "Remodel",
+          "title": "Kitchen and floors",
+          "alt": "Remodeled kitchen with a dark island and a glossy marble-look floor"
+        },
+        {
+          "image": "/crew/hardwood-floors.webp",
+          "tag": "Flooring",
+          "title": "Hardwood floors",
+          "alt": "Living room with newly finished hardwood floors"
+        },
+        {
+          "image": "/crew/countertops.webp",
+          "tag": "In progress",
+          "title": "Countertops going in",
+          "alt": "Crew setting a white countertop on a new kitchen island"
+        },
+        {
+          "image": "/crew/lighting.webp",
+          "tag": "Lighting",
+          "title": "Ceiling lights and fan",
+          "alt": "Open-plan room with linear ceiling lights, a ceiling fan and glossy floors"
+        },
+        {
+          "image": "/crew/new-floor.webp",
+          "tag": "Flooring",
+          "title": "New floor going down",
+          "alt": "Empty living room with new wood-look flooring and fresh paint"
+        }
+      ]
+    },
+    "faqSection": {
+      "eyebrow": "FAQ",
+      "title": "Good",
+      "titleEm": "questions.",
+      "lead": "Still wondering about something? Call and ask."
+    },
+    "closing": {
+      "titleLine1": "Ready to check",
+      "titleLine2": "them all off?",
+      "body": "Choose Essential, Plus or Premier starting at $75 a month."
+    },
+    "start": {
+      "eyebrow": "Get started",
+      "phoneLabel": "Phone",
+      "emailLabel": "Email",
+      "operatorLabel": "Run by",
+      "cardEyebrow": "Start your plan",
+      "cardTitle": "One call sets it up.",
+      "cardBody": "We confirm your address, set up your plan and book your first visit.",
+      "priceRowLabel": "Plans from",
+      "priceRowValue": "{price} a month",
+      "guaranteeRowLabel": "Workmanship guarantee",
+      "guaranteeRowValue": "{days} days",
+      "areaRowLabel": "Service area",
+      "area": "San Antonio, TX",
+      "callCta": "Call {phone}",
+      "emailCta": "Email us",
+      "appStoreCta": "App Store",
+      "playStoreCta": "Google Play",
+      "appSoon": "The Fix It app for iPhone and Android is on the way. Until then, call to start your plan."
+    },
+    "footer": {
+      "appTitle": "Get the app",
+      "appBody": "Request a fix, follow each visit and manage your plan from your phone.",
+      "blurb": "{brand} is a home maintenance plan from {operator}, general contracting for homes and businesses in San Antonio.",
+      "planHeading": "The plan",
+      "contactHeading": "Contact",
+      "xtmHeading": "XTM Construction",
+      "xtmSiteLink": "xtm-construction.com",
+      "xtmServicesLink": "All XTM services",
+      "area": "San Antonio, TX",
+      "termsLink": "Plan terms",
+      "privacyLink": "Privacy policy",
+      "deleteLink": "Delete account",
+      "rights": "© {year} {operator}. All rights reserved.",
+      "badge": "Licensed & Insured · San Antonio, TX"
+    },
+    "notFound": {
+      "eyebrow": "404",
+      "title": "This page needs a fix.",
+      "titleEm": "The rest of the site doesn't.",
+      "summary": "The link may be old or mistyped. Start with the checklist, or give us a call.",
+      "callCta": "Call {phone}"
+    },
+    "seo": {
+      "home": {
+        "title": "{brand} · Home maintenance plans by {operator}",
+        "description": "One flat monthly plan for leaky faucets, sticky doors, flickering lights and clogged gutters in San Antonio. Check your home in a minute. Plans from {price} a month."
+      },
+      "terms": {
+        "name": "Plan terms",
+        "title": "Plan terms · {brand}",
+        "description": "The terms of the {brand} home maintenance plans: what's covered, visits, billing and the workmanship guarantee."
+      },
+      "privacy": {
+        "name": "Privacy policy",
+        "title": "Privacy policy · {brand}",
+        "description": "What {brand} and {operator} collect through the app and this site, why, and how to have it deleted."
+      },
+      "deleteAccount": {
+        "name": "Delete your account",
+        "title": "Delete your account · {brand}",
+        "description": "How to delete your {brand} account and the data that goes with it, in the app or by request."
+      },
+      "notFound": {
+        "title": "Page not found · {brand}"
+      },
+      "account": {
+        "title": "Your account · {brand}"
+      }
+    },
+    "account": {
+      "navSignIn": "Sign in",
+      "navAccount": "My account",
+      "eyebrow": "Members",
+      "signInTitle": "Sign in to your plan",
+      "signInBody": "Use the same login as the Fix It app and xtm-construction.com.",
+      "createTitle": "Create your account",
+      "createBody": "One login for your plan, the app and xtm-construction.com.",
+      "appleCta": "Continue with Apple",
+      "googleCta": "Continue with Google",
+      "divider": "or use your email",
+      "nameLabel": "Full name",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "signInCta": "Sign in",
+      "createCta": "Create account",
+      "forgotLink": "Forgot password?",
+      "resetSent": "Check your inbox for a link to reset your password.",
+      "resetNeedsEmail": "Enter your email above, then select Forgot password again.",
+      "toCreate": "New here? Create an account",
+      "toSignIn": "Have an account? Sign in",
+      "linkNotice": "You already have an account with {email}. Sign in the way you did before and we'll connect {provider} to it.",
+      "linkDismiss": "Not now",
+      "greeting": "Hi, {name}.",
+      "greetingNoName": "Your account",
+      "planHeading": "Your plan",
+      "planLine": "{plan} plan",
+      "statusActive": "Active",
+      "statusTrialing": "Trial",
+      "statusPastDue": "Payment due",
+      "statusPaused": "Paused",
+      "statusCanceled": "Canceled",
+      "statusIncomplete": "Not finished",
+      "renewsOn": "Renews {date}",
+      "endsOn": "Ends {date}",
+      "manageBilling": "Manage billing",
+      "billingHint": "Switch plans, update how you pay, see invoices or cancel.",
+      "noPlanTitle": "You don't have a plan yet",
+      "noPlanBody": "Pick a plan and pay securely. Plans start at {price} a month.",
+      "noPlanCta": "Compare plans",
+      "requestsHeading": "Your requests",
+      "requestsEmpty": "No requests yet. Request a fix in the app, or call {phone}.",
+      "requestHelp": "Request a fix in the app, or call {phone}.",
+      "statusRequested": "Requested",
+      "statusScheduled": "Scheduled",
+      "statusOnTheWay": "On the way",
+      "statusDone": "Done",
+      "statusRequestCanceled": "Canceled",
+      "crewLabel": "Crew: {name}",
+      "profileHeading": "Your details",
+      "profileFirstName": "First name",
+      "profileLastName": "Last name",
+      "profilePhone": "Phone",
+      "profileEmail": "Email",
+      "saveProfile": "Save details",
+      "profileSaved": "Saved.",
+      "signOut": "Sign out",
+      "deleteLink": "Delete my account",
+      "loadError": "We couldn't load your account. Check your connection and try again.",
+      "retry": "Try again",
+      "unavailable": "Sign-in isn't available right now. Call {phone} and we'll help.",
+      "errWrongLogin": "That email and password don't match. Try again, or use Forgot password.",
+      "errNoAccount": "No account uses that email. Check the spelling, or create an account.",
+      "errEmailInUse": "An account already uses that email. Sign in instead.",
+      "errWeakPassword": "Use a password with at least 6 characters.",
+      "errTooMany": "Too many tries. Wait a few minutes, then try again.",
+      "errNetwork": "We couldn't reach the server. Check your connection and try again.",
+      "errPopupBlocked": "Your browser blocked the sign-in window. Allow pop-ups for this site, then try again.",
+      "errGeneric": "Something went wrong on our end. Try again, or call {phone}.",
+      "choosePlanLabel": "Choose a plan",
+      "billMonthly": "Monthly",
+      "billYearly": "Yearly",
+      "perMonth": "/ month",
+      "perYear": "/ year",
+      "payCta": "Continue to payment",
+      "payNote": "You'll pay on Stripe's secure page with a card, Apple Pay, Google Pay or your bank account.",
+      "checkoutSuccess": "Payment received. Your plan turns on in a moment.",
+      "checkoutSlow": "Your payment is still going through. A bank payment can take a few business days, and your plan shows here once it clears.",
+      "checkoutCanceled": "Checkout canceled. Nothing was charged."
+    }
+  },
+  "legal": {
+    "backLabel": "Home Plan",
+    "updatedLabel": "Last updated",
+    "plansLine": "**{plan}:** {planPrice} a month. {planMaintenance} seasonal visits a year of up to {planMaintenanceLabor} each, {planRepair} repair visits a year of up to {planLabor} each, a {planEmergency} emergency response target and {planDiscount} off work outside the plan.",
+    "terms": {
+      "eyebrow": "Legal",
+      "title": "Plan",
+      "titleEm": "terms.",
+      "summary": "How the {brand} plan works: what it covers, visits, billing, the guarantee and canceling.",
+      "updated": "December 10, 2026",
+      "sections": [
+        {
+          "heading": "The plan",
+          "body": "{brand} is a home maintenance plan provided by {operator}. You pay a recurring fee, and we provide the repair and maintenance services below at your home, up to your plan's limits. It is a service plan. It is not insurance and it is not a home warranty.\n\n{plans}"
+        },
+        {
+          "heading": "Term and renewal",
+          "body": "Your plan starts on the date you sign up and runs for a first term of {termMonths} months. It renews automatically unless you or we cancel. We remind you in writing at least {renewalNoticeDays} days before each renewal, including any price change.\n\nYour first seasonal visit includes an inspection of your home. Anything already broken is quoted at your member rate, and repair visits start after it."
+        },
+        {
+          "heading": "What's covered",
+          "body": "Labor for small repairs in these categories: {categoryNames}. Each visit covers up to these limits:\n\n{limits}\n\nElectrical work is done by a licensed electrician or as state law allows."
+        },
+        {
+          "heading": "What's not included",
+          "body": "{notIncluded}\n\nIf we find a hazard, we stop work and tell you to call a specialist."
+        },
+        {
+          "heading": "Fees and payment",
+          "body": "Your plan fee is billed in advance to the payment method you give us, on each billing date. If a payment fails, we let you know. If it isn't fixed within {graceDays} days, we may pause service until you're current. We can change the fee for a renewal term with at least {priceNoticeDays} days' written notice, and you can cancel before the new term starts. Applicable taxes are added where required."
+        },
+        {
+          "heading": "Requests and visits",
+          "body": "Seasonal visits are scheduled with you. Repair visits unlock evenly through your plan year, a quarter at a time and rounded up, and a visit you don't use stays available until the plan year ends.\n\nRequest a fix in the app or call {phone}. Describe the problem and send photos if you can. We schedule routine visits as soon as a crew is free; weather, parts and crew availability can affect timing. For active leaks or electrical problems, we aim to respond within your plan's emergency response target. If there is fire, smoke, a gas smell or danger to anyone, call 911 first.\n\nYou or an adult you authorize must be home or give us safe access. If you cancel a visit with less than {lateCancelHours} hours' notice, or we can't get in, the visit may count against your plan or carry a {tripFee} trip fee."
+        },
+        {
+          "heading": "Work outside the plan",
+          "body": "Work outside the plan is billed separately, and only after you approve a written or electronic estimate. Your plan's discount applies to it.\n\n- Labor: {hourlyRate} an hour\n- Parts and materials: cost plus {partsMarkup}\n- After-hours or emergency visit: {afterHoursFee}"
+        },
+        {
+          "heading": "Your responsibilities",
+          "body": "- Give us accurate information about the problem and your home.\n- Keep homeowner's insurance on the home.\n- Tell us about known hazards, prior repairs and unsafe conditions.\n- Keep work areas clear and pets secured.\n- Approve or decline estimates promptly.\n- Tell us if you sell the home or its use changes.\n\nYou confirm you own the home or have the owner's permission to start the plan."
+        },
+        {
+          "heading": "Our responsibilities",
+          "body": "We do the work in a good and workmanlike manner with trained technicians. Work that needs a license, registration or permit is done by properly licensed people and, where required, under permit. We may use qualified subcontractors and stay responsible for their work. We carry general liability and workers' compensation insurance as the law requires, and show proof on request."
+        },
+        {
+          "heading": "Workmanship guarantee",
+          "body": "We guarantee our labor on covered repairs for {days} days from completion. If the work fails because of a workmanship defect in that time, we correct it at no additional labor charge. Parts carry the manufacturer's warranty, if any. The guarantee doesn't cover misuse, normal wear, later damage or work by others, and it doesn't limit any rights your state's consumer protection laws give you."
+        },
+        {
+          "heading": "Limits on liability",
+          "body": "To the fullest extent the law allows, we aren't responsible for indirect or consequential losses such as lost income, loss of use or temporary housing, and our total liability is limited to the greater of the plan fees you paid in the previous {liabilityMonths} months or the cost of the service at issue. These limits don't apply to bodily injury or death caused by our negligence, to gross negligence or willful misconduct, or to any liability that can't legally be limited.\n\nIf we damage your home through our negligence, we repair or pay for the damage, subject to these limits. Please report damage within {damageDays} days."
+        },
+        {
+          "heading": "Photos and notices",
+          "body": "We may photograph the work for documentation and the guarantee. We won't use identifiable photos of the inside of your home in marketing without your written permission. How we use your information is in the [privacy policy](/privacy); we don't sell it. You agree to get notices about your plan by email, text or phone at the contact details on file."
+        },
+        {
+          "heading": "Canceling",
+          "body": "You can cancel within {coolingOffDays} business days after signing for a full refund, if no services have been performed. After that, you can cancel any time with {cancelNoticeDays} days' written notice: email [{email}](mailto:{email}) or call {phone}.\n\nWe can cancel with {ourNoticeDays} days' written notice, or right away if a payment stays unpaid after notice, you create unsafe conditions or harass our technicians, you give false information about the home, or you materially breach the agreement and don't fix it within {cureDays} days. If we cancel without cause, we refund any prepaid, unused plan fees.\n\nThe plan covers only your home. If you sell, you can cancel, or transfer the plan to the buyer with our written consent."
+        },
+        {
+          "heading": "Disputes",
+          "body": "If we disagree, we first try to resolve it together in good faith for {disputeDays} days after written notice. Either of us may use small claims court."
+        },
+        {
+          "heading": "Your agreement",
+          "body": "These terms summarize the Home Maintenance Plan Agreement you sign when you start a plan, including its Schedule A. If anything here differs from your signed agreement, the agreement controls."
+        },
+        {
+          "heading": "Your account",
+          "body": "You can delete your account at any time. See [Delete your account](/delete-account). How we handle your information is in the [privacy policy](/privacy)."
+        }
+      ]
+    },
+    "privacy": {
+      "eyebrow": "Legal",
+      "title": "Privacy",
+      "titleEm": "policy.",
+      "summary": "What the {brand} app and this website collect, why, and how to delete it.",
+      "updated": "December 9, 2026",
+      "sections": [
+        {
+          "heading": "Who we are",
+          "body": "{brand} is a home maintenance plan run by {operator}, a general contractor in San Antonio, Texas. This policy covers the {brand} app and this website. Questions go to [{email}](mailto:{email})."
+        },
+        {
+          "heading": "What we collect",
+          "body": "- **Your account:** name, email address and phone number.\n- **Your home:** the service address, access notes (gate codes, pets, parking) and any details you add so the crew comes prepared.\n- **Your requests:** what needs fixing, the room, your notes, your preferred time window and the photos you attach.\n- **Visit reports:** the crew's before and after photos, the materials used, their notes and the rating you give.\n- **Notifications:** a device token so we can send push notifications, and your notification settings.\n\nThe eligibility checklist on this website runs in your browser. Nothing you check here is sent to us."
+        },
+        {
+          "heading": "How we use it",
+          "body": "To schedule and carry out the work you request, to tell you when a crew is on the way and when a job is done, to keep a record of the work on your home, and to answer you when you contact us. We do not sell your information or use it for advertising."
+        },
+        {
+          "heading": "Where it is kept",
+          "body": "Account sign-in, your records and your photos are stored with Google Firebase (Firebase Authentication, Cloud Firestore and Cloud Storage). Photos are private and can only be opened by you and our crew through short-lived links."
+        },
+        {
+          "heading": "Your {operator} login",
+          "body": "{brand} uses the same login as xtm-construction.com. If you have an account there, you can sign in to the app with it, and deleting your {brand} account deletes that login too."
+        },
+        {
+          "heading": "Deleting your data",
+          "body": "You can delete your account and everything listed above from the app at any time. See [Delete your account](/delete-account) for the steps, or email us and we will do it for you."
+        },
+        {
+          "heading": "Children",
+          "body": "{brand} is for homeowners and is not directed at children under 13. We do not knowingly collect information from them."
+        },
+        {
+          "heading": "Changes",
+          "body": "If we change this policy we will update the date above, and tell you in the app if the change is significant."
+        }
+      ]
+    },
+    "deleteAccount": {
+      "eyebrow": "Account",
+      "title": "Delete your",
+      "titleEm": "account.",
+      "summary": "You can delete your {brand} account and its data at any time.",
+      "sections": [
+        {
+          "heading": "In the app",
+          "body": "1. Open the {brand} app and sign in.\n2. Go to **Account**, then **Delete account**.\n3. Confirm. You are signed out and the account is gone."
+        },
+        {
+          "heading": "What gets deleted",
+          "body": "- Your profile: name, email and phone number\n- Your home details and access notes\n- Every request, its photos, and the crew's visit reports\n- Your login, which you also use on xtm-construction.com\n\nDeletion is immediate and can't be undone."
+        }
+      ],
+      "calloutHeading": "No longer have the app?",
+      "calloutBody": "Email us from the address on your account and we'll delete it for you, then confirm by email once it's done.",
+      "calloutCta": "Email {email}",
+      "emailSubject": "Delete my {brand} account",
+      "emailBody": "Please delete my {brand} account.\n\nEmail on the account:\nName:"
+    }
+  }
+}

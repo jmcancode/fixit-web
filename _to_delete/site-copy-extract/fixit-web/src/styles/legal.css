@@ -1,0 +1,177 @@
+/* Plan terms, privacy, delete account and 404. XTM's legal pages
+   (xtmcon-web/src/styles/legal.css). */
+
+.legal {
+  min-height: 100vh;
+  padding: 9rem 0 7rem;
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgba(var(--accent-rgb), 0.06), transparent 60%),
+    var(--bg);
+}
+
+.legal-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.legal-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 760px;
+}
+.legal-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+.legal-summary {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 32px;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.2s ease;
+  width: fit-content;
+}
+.legal-back svg {
+  transition: transform 0.25s var(--ease);
+}
+.legal-back:hover {
+  color: var(--accent-ink);
+}
+.legal-back:hover svg {
+  transform: translateX(-3px);
+}
+
+.legal-dates {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.legal-dates strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Body ---------------------------------------------------------------------- */
+
+.legal-body {
+  max-width: 74ch;
+  display: flex;
+  flex-direction: column;
+}
+.legal-body h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 2.6rem 0 1rem;
+}
+.legal-section:first-child h2 {
+  margin-top: 0;
+}
+.legal-body p {
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin: 0 0 1rem;
+}
+.legal-body a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-body a:hover {
+  color: var(--accent-ink-hover);
+}
+.legal-body strong {
+  color: var(--text);
+}
+.legal-body ul,
+.legal-body ol {
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.legal-body ul {
+  list-style: none;
+}
+.legal-body ul li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+.legal-body ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-ink);
+}
+.legal-body ol {
+  padding-left: 1.3rem;
+}
+.legal-body ol li {
+  padding-left: 0.3rem;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+.legal-body ol li::marker {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* A boxed aside, XTM's .legal-actions. */
+.legal-callout {
+  margin-top: 2rem;
+  padding: 1.5rem 1.6rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.legal-callout h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+.legal-callout .btn {
+  text-decoration: none;
+  color: var(--on-accent);
+  margin-top: 0.4rem;
+}
+
+/* 404 ----------------------------------------------------------------------- */
+
+.legal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+.legal-actions .btn--ghost {
+  color: var(--text);
+  text-decoration: none;
+}
+.legal-actions .btn--primary {
+  color: var(--on-accent);
+  text-decoration: none;
+}

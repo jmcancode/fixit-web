@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- 
+  ::::::                      ::::::
+                  ::::::...   :               ::::::::::::
+               :  ::       :..::::         :  ::  .:        :
+             ::::: .:     ::.   ::::     ::::::  .:           :
+            ::::::::::             :    ::::::::::      :::    ::
+      /   /   /  __  /  __  /  /:    __ /::::  /:  /:  / __  __/   __ /    __/
+     /   /   /  /:  /  /   /  /  :  /   /:::  /   /   /     /::   /   /   /
+    /   /   /  /   /    __/  / ::  /   /__/  /   /   /     /: :  /   /   __/
+   /   /   /  /:  /  /\     / ::  /:  /  :  /:  /   /  .  /     /   /   /
+__________/ _____/ _/  _/ ____/ ____/:: :__________/ _______/ ____/  _____/
+           :::::::::::::::      :::::  ::::::::::    .::::::::: 
+            :    ::::::::::    :::::    : ::::::::   ::::::::::
+              :..::::::::::. :::::        ::::::::. .::::::::
+                ::::::::::: .:::            ::::::::::::::::
+                   ::::::::.:                 ::::::::::
+                    :..:::                    ::::::::::
+                    
+          bboycreative.com | @bboycreative.io | San Antonio, TX
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Per-route <head> is injected here at build time by
+         scripts/prerender.mjs (title, description, canonical, Open Graph and
+         the JSON-LD graph), and kept in sync during client-side navigation by
+         src/components/Seo.jsx. Both read src/lib/seo.js. -->
+    <!--app-head-->
+
+    <!-- Theme, before anything paints. Same rule as xtm-construction.com:
+         light unless the visitor picked dark with the toggle
+         (src/lib/theme.js). Keep the two colours in step with --bg in
+         src/styles/index.css. -->
+    <meta name="theme-color" content="#f5f4f0" />
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          if (localStorage.getItem("xtm-theme") === "dark") theme = "dark";
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        if (theme === "dark") {
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute("content", "#0b0d10");
+        }
+      })();
+    </script>
+
+    <!-- Self-hosted fonts, the same files xtm-construction.com serves. -->
+    <link rel="preload" href="/fonts/space-grotesk-latin-wght-v5.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-wght-v5.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Scroll reveals start hidden in the prerendered HTML and are shown by
+         JavaScript as they enter the viewport. Without JavaScript, show
+         everything at once. -->
+    <noscript>
+      <style>
+        [data-reveal] { opacity: 1 !important; transform: none !important; }
+        .about-word { opacity: 1 !important; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

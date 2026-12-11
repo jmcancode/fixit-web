@@ -1,0 +1,131 @@
+/* FAQ. XTM's contact layout: heading on the left, ruled list on the right. */
+
+.faq {
+  position: relative;
+  padding: 9rem 0 8rem;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.faq-head {
+  position: sticky;
+  top: 7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.faq-lead {
+  max-width: 380px;
+}
+.faq-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.faq-call-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--accent-ink);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.faq-call:hover {
+  color: var(--accent-ink);
+}
+.faq-call:hover .faq-call-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.faq-list {
+  border-top: 1px solid var(--line);
+}
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+.faq-q {
+  margin: 0;
+  font-size: inherit;
+}
+.faq-q button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 1.5rem 0;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+.faq-q button:hover {
+  color: var(--accent-ink);
+}
+.faq-q button:focus-visible {
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.faq-icon svg {
+  transition: transform 0.45s var(--ease);
+}
+.faq-q button:hover .faq-icon {
+  border-color: var(--ring);
+  color: var(--accent-ink);
+}
+.faq-item.is-open .faq-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.faq-item.is-open .faq-icon svg {
+  transform: rotate(45deg);
+}
+
+.faq-a {
+  overflow: hidden;
+}
+.faq-a p {
+  max-width: 62ch;
+  padding: 0 4rem 1.6rem 0;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .faq {
+    padding: 6rem 0 5rem;
+  }
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .faq-head {
+    position: static;
+  }
+  .faq-a p {
+    padding-right: 0;
+  }
+}

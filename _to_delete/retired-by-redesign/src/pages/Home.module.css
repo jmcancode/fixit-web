@@ -1,0 +1,239 @@
+/* ---------------------------------- hero ---------------------------------- */
+
+.hero {
+  background: var(--ink);
+  color: var(--ink-text);
+  padding: 56px 0 104px;
+}
+.heroGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+}
+.heroCopy {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+.hero .heroEyebrow {
+  color: var(--ink-muted);
+}
+.heroTitle {
+  margin-top: 20px;
+  font-size: clamp(48px, 5.4vw, 76px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+.heroSub {
+  margin: 28px 0 36px;
+  max-width: 520px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.heroPoints {
+  list-style: none;
+  margin-top: 48px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  max-width: 540px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.heroPoints li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.heroPoints svg {
+  flex: none;
+  margin-top: 3px;
+  color: #86a1cb;
+}
+
+/* ---------------------------------- cards --------------------------------- */
+
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+.grid3 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.gridAuto {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+.fine {
+  margin-top: 28px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* steps */
+.stepNum {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.stepTitle {
+  margin: 40px 0 10px;
+  font-size: 24px;
+}
+.stepBody {
+  color: var(--muted);
+}
+
+/* covered */
+.covered {
+  padding: 24px;
+  box-shadow: none;
+}
+.coveredIcon {
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.coveredTitle {
+  margin: 20px 0 12px;
+  font-size: 20px;
+}
+.coveredList {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+/* plans */
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border-radius: 20px;
+}
+.planName {
+  font-size: 22px;
+}
+.planBlurb {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 28px;
+  min-height: 60px;
+}
+.priceAmount {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.priceUnit {
+  color: var(--muted);
+}
+.priceSoon {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.features {
+  flex: 1;
+  list-style: none;
+  margin: 28px 0 32px;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+.features li {
+  display: flex;
+  gap: 10px;
+}
+.features svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--accent-ink);
+}
+
+/* faq */
+.faq details {
+  border-top: 1px solid var(--line-strong);
+  padding: 22px 0;
+}
+.faq details:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq p {
+  margin-top: 12px;
+  max-width: 680px;
+  color: var(--muted);
+}
+
+/* closing */
+.closingRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.closingTitle {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.closingBody {
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 40px 0 72px;
+  }
+  .heroPoints {
+    grid-template-columns: 1fr;
+  }
+}
