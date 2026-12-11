@@ -68,6 +68,14 @@
   --card-shadow: 0 1px 2px rgba(20, 23, 28, 0.04),
     0 12px 32px -18px rgba(20, 23, 28, 0.18);
   --note-ink: #2a3f5f;
+  --attn-rgb: 245, 179, 1;
+  --attn-ink: #8f5e00;
+  --sink: rgba(20, 23, 28, 0.035);
+  --success-ink: #1f7a45;
+  --danger-ink: #c0392b;
+  --info-ink: #2b5fb8;
+  --violet-ink: #6c3fc0;
+  --orange-ink: #a14a08;
   /* The logo files are white on transparent. Inverted, they read on light. */
   --logo-filter: invert(1);
   color-scheme: light;
@@ -104,6 +112,14 @@
   --shadow-color: rgba(0, 0, 0, 0.7);
   --card-shadow: none;
   --note-ink: #c9d6ea;
+  --attn-rgb: 245, 179, 1;
+  --attn-ink: #f5b301;
+  --sink: rgba(0, 0, 0, 0.2);
+  --success-ink: #8eedb0;
+  --danger-ink: #ff9b8f;
+  --info-ink: #9ec3ff;
+  --violet-ink: #c8a8ff;
+  --orange-ink: #ffb074;
   --logo-filter: none;
   color-scheme: dark;
 }

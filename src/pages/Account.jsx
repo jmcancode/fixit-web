@@ -31,16 +31,22 @@ export default function Account() {
   if (session.status === 'signedIn') view = 'home';
   else if (session.status === 'loading' && returning) view = 'wait';
 
+  // Signed in, the page is the dashboard, laid out like
+  // xtm-construction.com/dashboard. Signed out, it's the sign-in card.
+  const home = view === 'home' || view === 'wait';
+
   return (
-    <section className={`acct ${view === 'home' ? 'acct--home' : ''}`}>
-      <div className="container acct-inner">
-        <div className="acct-top">
-          <Link to="/" className="legal-back acct-back">
-            <Icon name="arrowLeft" size={14} />
-            {t(legal.backLabel)}
-          </Link>
-          <span className="eyebrow">{t(a.eyebrow)}</span>
-        </div>
+    <section className={home ? 'dash' : 'acct'}>
+      <div className={home ? 'container' : 'container acct-inner'}>
+        {!home && (
+          <div className="acct-top">
+            <Link to="/" className="legal-back acct-back">
+              <Icon name="arrowLeft" size={14} />
+              {t(legal.backLabel)}
+            </Link>
+            <span className="eyebrow">{t(a.eyebrow)}</span>
+          </div>
+        )}
 
         <AnimatePresence mode="wait" initial={false}>
           <motion.div

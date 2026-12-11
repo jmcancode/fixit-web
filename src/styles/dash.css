@@ -1,0 +1,481 @@
+/* Copied from xtm-construction.com (xtmcon-web/src/styles/dashboard.css) so the account pages on both
+   sites look the same. Change it there, then here. */
+
+.dash {
+  min-height: 100vh;
+  padding: 9rem 0 5rem;
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgba(var(--accent-rgb), 0.06), transparent 60%),
+    var(--bg);
+}
+
+.dash-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.dash-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.dash-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.dash-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+.dash-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent-ink);
+}
+.dash-sub {
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 560px;
+}
+
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+.dash-stat {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.dash-stat-num {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.dash-stat-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dash-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.dash-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.dash-section-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.dash-cta {
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.dash-cta:hover {
+  background: var(--accent-hover);
+  color: var(--on-accent);
+  transform: translateY(-1px);
+}
+.dash-cta[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.dash-ghost {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  transition: border-color 0.2s ease;
+}
+.dash-ghost:hover {
+  border-color: var(--text);
+}
+
+.dash-tabs {
+  display: flex;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  margin-top: 1rem;
+}
+.dash-tab {
+  padding: 0.8rem 1.1rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.dash-tab:hover {
+  color: var(--text);
+}
+.dash-tab.is-active {
+  color: var(--text);
+  border-bottom-color: var(--ring);
+}
+
+.dash-table {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.dash-row {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 0.8fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.93rem;
+}
+.dash-row:last-child {
+  border-bottom: 0;
+}
+.dash-row--head {
+  background: rgba(var(--tint-rgb), 0.02);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.dash-table--admin .dash-row {
+  grid-template-columns: 1.4fr 1fr 2fr 1.2fr 1fr;
+}
+.dash-table--contacts .dash-row {
+  grid-template-columns: 1.2fr 2.4fr 1fr 0.8fr;
+}
+.dash-table--users .dash-row {
+  grid-template-columns: 1.2fr 1.6fr 1fr 1.2fr 0.8fr;
+}
+
+.dash-cell-strong {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: var(--text);
+  font-weight: 500;
+}
+.dash-cell-strong small {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+.dash-cell-strong small.dash-cell-service {
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+.dash-cell-muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dash-tag {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.dash-tag--button {
+  cursor: pointer;
+  border: 0;
+}
+.tone-new {
+  background: rgba(var(--attn-rgb), 0.14);
+  color: var(--attn-ink);
+}
+.tone-review {
+  background: rgba(120, 170, 255, 0.14);
+  color: var(--info-ink);
+}
+.tone-scheduled {
+  background: rgba(170, 120, 255, 0.14);
+  color: var(--violet-ink);
+}
+.tone-progress {
+  background: rgba(255, 122, 24, 0.14);
+  color: var(--orange-ink);
+}
+.tone-done {
+  background: rgba(40, 200, 64, 0.14);
+  color: var(--success-ink);
+}
+.tone-muted {
+  background: rgba(var(--tint-rgb), 0.06);
+  color: var(--muted);
+}
+.tone-past {
+  background: rgba(170, 120, 255, 0.14);
+  color: var(--violet-ink);
+}
+.tone-current {
+  background: rgba(var(--attn-rgb), 0.14);
+  color: var(--attn-ink);
+}
+.tone-future {
+  background: rgba(120, 170, 255, 0.14);
+  color: var(--info-ink);
+}
+
+.dash-status-select {
+  background: rgba(var(--tint-rgb), 0.04);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dash-empty {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+}
+.dash-error {
+  color: var(--danger-ink);
+  border-color: rgba(255, 80, 80, 0.3);
+}
+
+.dash-table--docs .dash-row {
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+}
+.dash-doc-action {
+  justify-self: end;
+}
+.dash-doc-action .dash-cta,
+.dash-doc-action .dash-ghost {
+  display: inline-block;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .dash-row,
+  .dash-table--admin .dash-row,
+  .dash-table--contacts .dash-row,
+  .dash-table--users .dash-row,
+  .dash-table--docs .dash-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .dash-doc-action {
+    justify-self: start;
+  }
+  .dash-row--head {
+    display: none;
+  }
+}
+
+/* XTM Home Plan card ------------------------------------------------------- */
+.dash-plan-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg-elev);
+}
+.dash-plan-card--loading {
+  min-height: 86px;
+  background: linear-gradient(90deg, var(--bg-elev), rgba(var(--accent-rgb), 0.06), var(--bg-elev));
+  background-size: 200% 100%;
+  animation: dash-plan-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes dash-plan-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+.dash-plan-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.dash-plan-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.dash-plan .dash-cta {
+  text-decoration: none;
+}
+.dash-plan .dash-cta[aria-disabled="true"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+.dash-plan-error {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.88rem;
+  color: #b42318;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash-plan-card--loading {
+    animation: none;
+  }
+}
+
+/* Shared with fixitsanantonio.com/account ---------------------------------- */
+.dash-cell-plain {
+  font-weight: 400;
+}
+.dash-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.dash-hint a {
+  color: var(--accent-ink);
+}
+
+.dash-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.4rem;
+}
+.dash-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.dash-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.dash-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+}
+.dash-field > span {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.dash-field input,
+.dash-field textarea {
+  width: 100%;
+  background: rgba(var(--tint-rgb), 0.04);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.dash-field input:focus,
+.dash-field textarea:focus {
+  outline: none;
+  background: rgba(var(--tint-rgb), 0.06);
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
+}
+.dash-field-static {
+  margin: 0;
+  padding: 0.75rem 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.dash-form-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.dash-saved {
+  color: var(--success-ink);
+  font-size: 0.88rem;
+}
+.dash-save-error {
+  color: var(--danger-ink);
+  font-size: 0.88rem;
+}
+
+.dash-delete {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  transition: color 0.2s ease;
+}
+.dash-delete:hover {
+  color: var(--danger-ink);
+}
+
+@media (max-width: 600px) {
+  .dash-field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dash-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  text-align: left;
+}

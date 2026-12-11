@@ -334,7 +334,8 @@
 }
 
 .acct form .btn[aria-disabled="true"],
-.acct .btn:disabled {
+.acct .btn:disabled,
+.dash .btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -691,4 +692,31 @@
   .acct-spinner {
     animation-duration: 1.6s;
   }
+}
+
+/* Dashboard pieces only Fix It has (the rest is dash.css, shared with XTM). */
+.dash-plan-join {
+  flex-basis: 100%;
+}
+.dash-plan-note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.98rem;
+}
+.dash-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  text-align: left;
+}
+.dash-stat.dash-plan-card--loading {
+  min-height: 92px;
+}
+.dash-skel-tall {
+  min-height: 220px;
 }

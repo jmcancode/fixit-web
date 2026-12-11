@@ -50,6 +50,30 @@ export const api = {
   // Back from Checkout: { sessionId } syncs the new plan right away.
   billingConfirm: (token, body) =>
     request('/billing/checkout/confirm', { method: 'POST', body, token }).then((d) => d.checkout),
+  // The same account's XTM Construction side, so /account shows what
+  // xtm-construction.com/dashboard shows: project requests and messages.
+  myProjects: (token) => request('/me/projects', { token }).then((d) => d.projects || []),
+  createProject: (token, body) =>
+    request('/me/projects', { method: 'POST', body, token }).then((d) => d.project),
+  myMessages: (token) => request('/me/messages', { token }).then((d) => d.messages || []),
+  myMessage: (token, id) =>
+    request(`/me/messages/${encodeURIComponent(id)}`, { token }).then((d) => d.message),
+  replyToMessage: (token, id, body) =>
+    request(`/me/messages/${encodeURIComponent(id)}/replies`, { method: 'POST', body: { body }, token }).then(
+      (d) => d.message,
+    ),
+  // Deletes the login for both sites and the app, cancels the plan, and
+  // removes the profile and Home Plan requests.
+  deleteMe: (token) => request('/me', { method: 'DELETE', token }),
+  // Quotes and invoices the crew sent. Invoices are paid on Stripe's page.
+  myDocuments: (token) => request('/me/documents', { token }),
+  approveQuote: (token, id) => request(`/me/estimates/${encodeURIComponent(id)}/approve`, { method: 'POST', token }),
+  declineQuote: (token, id, reason) =>
+    request(`/me/estimates/${encodeURIComponent(id)}/decline`, {
+      method: 'POST',
+      body: { reason: reason?.trim() || undefined },
+      token,
+    }),
 };
 
 export default api;

@@ -1,0 +1,466 @@
+/* Copied from xtm-construction.com (xtmcon-web/src/styles/modal.css) so the account pages on both
+   sites look the same. Change it there, then here. */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--scrim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+}
+
+/* Bootstrap's .modal is a full-screen layer fixed to the top left. This one
+   is a card the backdrop centers, so undo that positioning. */
+.modal {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  height: auto;
+  width: 100%;
+  max-width: 640px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 40px 100px -30px var(--shadow-color);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 4rem);
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem 1.6rem 0.6rem;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-top: 0.5rem;
+}
+
+.modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.modal-close:hover {
+  background: rgba(var(--tint-rgb), 0.05);
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.modal-progress {
+  height: 3px;
+  background: rgba(var(--tint-rgb), 0.05);
+  margin: 1rem 0 0;
+  position: relative;
+  overflow: hidden;
+}
+.modal-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent-ink);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.modal-step {
+  padding: 1.6rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  margin-bottom: 1.4rem;
+}
+.modal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1rem 1rem 1.1rem;
+  background: rgba(var(--tint-rgb), 0.03);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.modal-card:hover {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--tint-rgb), 0.05);
+}
+.modal-card.is-active {
+  border-color: var(--ring);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+.modal-card-label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.modal-card-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.modal-form .form-control,
+.modal-form .form-select {
+  background: rgba(var(--tint-rgb), 0.04);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+}
+.modal-form .form-control:focus,
+.modal-form .form-select:focus {
+  background: rgba(var(--tint-rgb), 0.06);
+  border-color: var(--ring);
+  color: var(--text);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
+}
+.modal-form .form-control::placeholder {
+  color: var(--subtle);
+  opacity: 1;
+}
+.modal-form .form-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.modal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+
+/* Step 2: title beside its date, then the address in two rows. */
+.modal-row--title {
+  grid-template-columns: 1.6fr 1fr;
+}
+.modal-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.modal-row--street {
+  grid-template-columns: 1fr 2.4fr;
+}
+.modal-row--city {
+  grid-template-columns: 1.6fr 1.2fr 1fr;
+}
+
+.modal-summary {
+  margin-top: 0.5rem;
+  padding: 1rem 1.1rem;
+  background: rgba(var(--tint-rgb), 0.03);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.modal-summary h4 {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 0.7rem;
+  font-weight: 600;
+}
+.modal-summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1rem;
+}
+.modal-summary li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.modal-summary li span {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.modal-summary li strong {
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 500;
+  text-transform: capitalize;
+}
+.modal-summary li.is-wide {
+  grid-column: 1 / -1;
+}
+.modal-summary li strong.is-plain {
+  text-transform: none;
+}
+
+.modal-error {
+  margin: 0 1.6rem;
+  background: rgba(255, 80, 80, 0.08);
+  border: 1px solid rgba(255, 80, 80, 0.3);
+  color: var(--danger-ink);
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+
+.modal-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 1rem 1.6rem 1.4rem;
+  border-top: 1px solid var(--line);
+  background: var(--sink);
+}
+
+.modal-ghost {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.modal-ghost:hover {
+  border-color: var(--text);
+}
+
+.modal-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 0;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.modal-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px -10px rgba(var(--accent-rgb), 0.5);
+}
+.modal-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* A quote to approve or decline. */
+.modal--doc {
+  max-width: 560px;
+}
+.doc-meta {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.doc-lines {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.doc-lines th {
+  text-align: left;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 0 0 0.6rem;
+}
+.doc-lines td {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  vertical-align: top;
+}
+.doc-lines th:not(:first-child),
+.doc-lines td:not(:first-child) {
+  text-align: right;
+  padding-left: 1rem;
+  white-space: nowrap;
+}
+.doc-lines tfoot td {
+  color: var(--text-soft);
+}
+.doc-lines .doc-discount td {
+  color: var(--success-ink);
+}
+.doc-lines .doc-total td {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
+}
+.doc-note {
+  margin: 1rem 0 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+}
+.doc-reason {
+  margin-top: 1rem;
+}
+.doc-done {
+  margin: 1rem 0 0;
+  color: var(--success-ink);
+  font-weight: 500;
+}
+a.modal-primary {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* A yes/no question, like deleting the account. */
+.modal--confirm {
+  max-width: 480px;
+}
+.modal--confirm .modal-head {
+  padding-bottom: 0;
+}
+.modal-copy {
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+.modal-danger {
+  background: var(--danger-ink);
+  color: var(--bg);
+  border: 0;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.modal-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.modal-danger:disabled,
+.modal-ghost:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .modal-cards {
+    grid-template-columns: 1fr;
+  }
+  .modal-row,
+  .modal-summary ul {
+    grid-template-columns: 1fr;
+  }
+  .modal-row--street {
+    grid-template-columns: 1fr 2fr;
+  }
+  .modal-row--city {
+    grid-template-columns: 1fr 1fr;
+  }
+  .modal-row--city > :first-child {
+    grid-column: 1 / -1;
+  }
+  .modal-head,
+  .modal-step,
+  .modal-foot {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+  .modal-error {
+    margin: 0 1.2rem;
+  }
+}
+
+/* Fix It has no Bootstrap. The base it gives these controls on XTM: */
+.modal-form .mb-3 {
+  margin-bottom: 1rem;
+}
+.modal-form .form-label {
+  display: inline-block;
+}
+.modal-form .form-control,
+.modal-form .form-select {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  appearance: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.modal-form .form-control:focus,
+.modal-form .form-select:focus {
+  outline: none;
+}
+.modal-form textarea.form-control {
+  resize: vertical;
+  min-height: 7rem;
+}
+.modal-form .form-select {
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23888' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 14px 10px;
+}
+.modal-form .form-select option {
+  background: var(--bg-elev);
+  color: var(--text);
+}
+.modal-form input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: var(--date-icon-filter, none);
+}
+:root[data-theme="dark"] .modal-form input[type="date"] {
+  color-scheme: dark;
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

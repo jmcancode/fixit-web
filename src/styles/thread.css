@@ -1,0 +1,202 @@
+/* Copied from xtm-construction.com (xtmcon-web/src/styles/thread.css) so the account pages on both
+   sites look the same. Change it there, then here. */
+
+.thread {
+  max-width: 680px;
+}
+
+.thread-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.thread-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.thread-meta a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.thread-meta a:hover {
+  color: var(--text);
+}
+
+.thread-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.2rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+}
+
+.thread-msg {
+  max-width: 88%;
+  padding: 0.9rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(var(--tint-rgb), 0.03);
+}
+.thread-msg p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.thread-msg-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+.thread-msg-head strong {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+}
+.thread-msg-head span {
+  font-size: 0.74rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.thread-msg--customer {
+  align-self: flex-start;
+  border-top-left-radius: 4px;
+}
+.thread-msg--admin {
+  align-self: flex-end;
+  background: rgba(var(--accent-rgb), 0.08);
+  border-color: rgba(var(--accent-rgb), 0.28);
+  border-top-right-radius: 4px;
+}
+.thread-msg--admin .thread-msg-head strong {
+  color: var(--accent-ink);
+}
+
+.thread-note {
+  margin: 0 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(120, 170, 255, 0.08);
+  border: 1px solid rgba(120, 170, 255, 0.25);
+  color: var(--info-ink);
+  font-size: 0.82rem;
+}
+.thread-note a {
+  color: var(--info-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.thread-composer {
+  border-top: 1px solid var(--line);
+  background: var(--sink);
+  padding: 1rem 1.6rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.thread-composer textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 84px;
+  background: rgba(var(--tint-rgb), 0.04);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  font-family: inherit;
+}
+.thread-composer textarea:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
+}
+.thread-composer textarea::placeholder {
+  color: var(--subtle);
+}
+
+.thread-composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.thread-hint {
+  font-size: 0.76rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.thread-composer .modal-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Row affordances in the dashboard tables */
+.dash-row--click {
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.18s ease;
+  font: inherit;
+  color: inherit;
+}
+.dash-row--click:hover {
+  background: rgba(var(--tint-rgb), 0.03);
+}
+.dash-row--click:last-child {
+  border-bottom: 0;
+}
+
+.dash-open-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .thread-body,
+  .thread-composer {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+  .thread-note {
+    margin: 0 1.2rem;
+  }
+  .thread-msg {
+    max-width: 100%;
+  }
+}

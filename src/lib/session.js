@@ -128,6 +128,8 @@ export function useSession() {
 
   const resetPassword = useCallback((email) => fb.current.A.sendPasswordResetEmail(fb.current.auth, email.trim()), []);
   const signOut = useCallback(() => fb.current.A.signOut(fb.current.auth), []);
+  // Quotes sent to this email before the account existed show once it's verified.
+  const verifyEmail = useCallback(() => fb.current.A.sendEmailVerification(fb.current.auth.currentUser), []);
 
   return {
     ...state,
@@ -139,6 +141,7 @@ export function useSession() {
     createAccount,
     resetPassword,
     signOut,
+    verifyEmail,
   };
 }
 
