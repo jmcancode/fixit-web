@@ -4,8 +4,8 @@
     "operatedBy": "XTM Construction",
     "minAppVersion": "1.0.0",
     "latestAppVersion": {
-      "ios": null,
-      "android": null
+      "ios": "1.0.1",
+      "android": "1.0.1"
     },
     "guaranteeDays": 90,
     "support": {
@@ -19,7 +19,7 @@
       "deleteAccount": "https://fixitsanantonio.com/delete-account",
       "xtm": "https://xtm-construction.com",
       "appStore": "https://apps.apple.com/us/app/xtm-construction/id6845327966",
-      "playStore": "https://play.google.com/store/apps/details?id=com.xtmconstruction.bboycreative",
+      "playStore": "https://play.google.com/store/apps/details?id=com.xtmconstruction.bboycreative&pli=1",
       "instagram": "https://www.instagram.com/xtmconstruction/",
       "linkedin": "https://www.linkedin.com/in/john-narvaez-4090b9351/",
       "youtube": "https://www.youtube.com/watch?v=WrjkfeO2IUc"
