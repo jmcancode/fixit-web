@@ -4,16 +4,19 @@ import Icon from '../Icon.jsx';
 import { api } from '../../lib/api.js';
 import { useCopy } from '../../lib/copy.js';
 import { formatPrice } from '../../lib/format.js';
+import { SignAgreement } from '../signing/AgreementModal.jsx';
 
-// Sign up on the web: pick an open plan, monthly or yearly, then pay on
-// Stripe's Checkout page (card, Apple Pay, Google Pay or bank). The member
+// Sign up on the web: pick an open plan, monthly or yearly, read and sign the
+// plan agreement (drawn or typed), then pay on Stripe's Checkout page (card,
+// Apple Pay, Google Pay or bank). The server won't open checkout without the
+// signature. The member
 // comes back to /account and the plan turns on, the same as a sign-up in the
 // app. Plans, prices and words come from the admin, live: a plan the owner
 // opens or closes while this is on screen appears or drops out of the list.
 
 const priceOf = (tier, interval) => (interval === 'year' ? tier.priceAnnual ?? null : tier.priceMonthly);
 
-export default function JoinPlan({ token, initialPlan, initialInterval }) {
+export default function JoinPlan({ token, initialPlan, initialInterval, signerName = '' }) {
   const { t, copy, content } = useCopy();
   const a = copy.account;
   const { plans } = content;
@@ -29,24 +32,35 @@ export default function JoinPlan({ token, initialPlan, initialInterval }) {
   const plan = open.some((x) => x.id === picked) ? picked : open[0]?.id || null;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [signing, setSigning] = useState(false);
 
   const chosen = open.find((x) => x.id === plan);
   const payable = chosen && priceOf(chosen, interval) != null;
 
-  const pay = async () => {
+  // First the agreement, then Stripe.
+  const pay = () => {
     if (busy || !payable) return;
-    setBusy(true);
     setError('');
+    setSigning(true);
+  };
+
+  // Sign, then go straight to checkout. The dialog stays busy until the page leaves.
+  const signAndPay = async (signed) => {
+    const tk = await token();
+    await api.signAgreement(tk, { plan, interval, ...signed });
+    setBusy(true);
     try {
-      const { url } = await api.billingCheckout(await token(), {
+      const { url } = await api.billingCheckout(tk, {
         plan,
         interval,
         returnUrl: `${window.location.origin}/account`,
       });
       window.location.assign(url);
+      await new Promise(() => {});
     } catch (err) {
-      setError(err.status === 409 && err.message ? err.message : t(a.errGeneric));
       setBusy(false);
+      setSigning(false);
+      setError(err.status === 409 && err.message ? err.message : t(a.errGeneric));
     }
   };
 
@@ -132,7 +146,18 @@ export default function JoinPlan({ token, initialPlan, initialInterval }) {
         {t(a.payCta)}
         {!busy && <Icon name="arrowUpRight" size={15} />}
       </button>
-      <p className="acct-hint">{t(a.payNote)}</p>
+      <p className="acct-hint">
+        {t(a.payNote)} You sign the plan agreement first.
+      </p>
+      <SignAgreement
+        open={signing}
+        onClose={() => !busy && setSigning(false)}
+        load={async () => api.agreementPreview(await token(), { plan, interval })}
+        submit={signAndPay}
+        defaultName={signerName}
+        submitLabel="Sign and continue to payment"
+        lead={chosen ? `${chosen.name}, billed ${interval === 'year' ? 'yearly' : 'monthly'}. Read it, then sign at the bottom.` : ''}
+      />
       <Link to="/" state={{ scrollTo: 'plans' }} className="acct-inline-link">
         {t(a.noPlanCta)}
       </Link>

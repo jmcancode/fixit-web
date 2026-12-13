@@ -479,3 +479,45 @@
   flex-wrap: wrap;
   text-align: left;
 }
+
+/* ---------------------------- Notifications ----------------------------- */
+
+.dash-notify {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.dash-notify-body {
+  margin: 0;
+  max-width: 60ch;
+}
+.dash-notify-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.dash-notify-switch {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.dash-notify-switch input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--accent);
+  flex: none;
+}
+.dash-notify-switch span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.dash-notify-switch small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

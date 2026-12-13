@@ -5,15 +5,28 @@ import googlePlayBadge from '../assets/stores/google-play-badge.svg';
 
 /**
  * "Get the app", first thing in the footer. The store links are set in the XTM
- * admin's Plans + content > Mobile app; a store with no link shows no badge,
- * and with neither the card stays hidden. The heading and line are Site copy >
- * Footer.
+ * admin's Plans + content > Mobile app. Until a store link exists its badge
+ * still shows, dimmed and not clickable, with the "coming soon" line under it;
+ * adding the link in the admin turns that badge into a real download button.
+ * The heading and lines are Site copy > Footer.
  */
 export default function AppBand() {
   const { t, copy, content } = useCopy();
   const { appStore, playStore } = content.config.links;
-  if (!appStore && !playStore) return null;
   const footer = copy?.footer || {};
+  const live = Boolean(appStore || playStore);
+
+  // A badge is a link once its store is live, and a dimmed image before that.
+  const badge = (href, src, alt, w) =>
+    href ? (
+      <a className="store-badge" href={href} target="_blank" rel="noopener noreferrer">
+        <img src={src} alt={alt} width={w} height="48" loading="lazy" decoding="async" />
+      </a>
+    ) : (
+      <span className="store-badge is-soon" aria-disabled="true">
+        <img src={src} alt={alt} width={w} height="48" loading="lazy" decoding="async" />
+      </span>
+    );
 
   return (
     <div className="container">
@@ -26,16 +39,9 @@ export default function AppBand() {
           <p>{t(footer.appBody || 'Request a fix, follow each visit and manage your plan from your phone.')}</p>
         </div>
         <div className="store-badges">
-          {appStore && (
-            <a className="store-badge" href={appStore} target="_blank" rel="noopener noreferrer">
-              <img src={appStoreBadge} alt="Download on the App Store" width="144" height="48" loading="lazy" decoding="async" />
-            </a>
-          )}
-          {playStore && (
-            <a className="store-badge" href={playStore} target="_blank" rel="noopener noreferrer">
-              <img src={googlePlayBadge} alt="Get it on Google Play" width="162" height="48" loading="lazy" decoding="async" />
-            </a>
-          )}
+          {badge(appStore, appStoreBadge, 'Download on the App Store', '144')}
+          {badge(playStore, googlePlayBadge, 'Get it on Google Play', '162')}
+          {!live && footer.appSoonNote && <p className="store-soon">{t(footer.appSoonNote)}</p>}
         </div>
       </section>
     </div>

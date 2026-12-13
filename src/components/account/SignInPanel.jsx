@@ -18,6 +18,7 @@ export default function SignInPanel({ session, ready }) {
   const [form, setForm] = useState({ name: '', email: '', password: '' });
 
   const creating = mode === 'create';
+  const authBody = t(creating ? a.createBody : a.signInBody) || '';
   const unavailable = session.status === 'unavailable';
   const locked = !ready || Boolean(busy);
 
@@ -76,7 +77,8 @@ export default function SignInPanel({ session, ready }) {
     <div className="acct-card acct-auth" aria-busy={!ready || undefined}>
       <div className="acct-auth-head">
         <h1 className="acct-title">{t(creating ? a.createTitle : a.signInTitle)}</h1>
-        <p className="acct-auth-body">{t(creating ? a.createBody : a.signInBody)}</p>
+        {/* The sub-line is optional: blank content hides it. */}
+        {authBody && <p className="acct-auth-body">{authBody}</p>}
       </div>
 
       {session.pending && (

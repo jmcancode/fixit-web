@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Fix It San Antonio — fixitsanantonio.com landing page and eligibility checklist (Vite + React, prerendered)",
   "scripts": {
+    "test:sw": "node --test tests/sw.test.mjs",
     "dev": "vite",
     "build": "npm run sync:content && npm run build:client && npm run build:ssr && npm run prerender",
     "build:client": "vite build",
@@ -14,7 +15,8 @@
     "sync:content": "node --env-file-if-exists=.env --env-file-if-exists=.env.production scripts/sync-content.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
-    "deploy": "npm run build && firebase deploy --only hosting"
+    "indexnow": "node scripts/indexnow.mjs",
+    "deploy": "npm run build && firebase deploy --only hosting && npm run indexnow"
   },
   "dependencies": {
     "firebase": "^11.10.0",

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { loadAuth, setMemberHint } from './firebase.js';
+import { forgetBrowser } from './webPush.js';
 
 const PROVIDER_LABEL = { apple: 'Apple', google: 'Google' };
 
@@ -127,7 +128,12 @@ export function useSession() {
   );
 
   const resetPassword = useCallback((email) => fb.current.A.sendPasswordResetEmail(fb.current.auth, email.trim()), []);
-  const signOut = useCallback(() => fb.current.A.signOut(fb.current.auth), []);
+  // This browser stops getting the member's pushes before the session ends.
+  const signOut = useCallback(async () => {
+    const user = fb.current.auth.currentUser;
+    if (user) await forgetBrowser(await user.getIdToken().catch(() => null)).catch(() => {});
+    return fb.current.A.signOut(fb.current.auth);
+  }, []);
   // Quotes sent to this email before the account existed show once it's verified.
   const verifyEmail = useCallback(() => fb.current.A.sendEmailVerification(fb.current.auth.currentUser), []);
 

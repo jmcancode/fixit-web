@@ -39,8 +39,13 @@ const BULLET = /^\s*[-*]\s+/;
 const NUMBER = /^\s*\d+[.)]\s+/;
 
 export default function RichText({ text }) {
-  const { t, content, legal } = useCopy();
+  const { t, copy, content, legal } = useCopy();
   const { plans } = content;
+  // The plans card's yearly price line, so the Terms state the same prices:
+  // " or $900 a year, paid up front", blank for a plan without one.
+  const annualLine = copy?.plansSection?.annualLine;
+  const planAnnual = (p) =>
+    p.priceAnnual != null && annualLine ? ` ${t(annualLine, { annual: formatPrice(p.priceAnnual, plans.currency) })}` : '';
   const blocks = (text || '').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
 
   return blocks.map((raw, i) => {
@@ -55,6 +60,7 @@ export default function RichText({ text }) {
                 text={t(legal.plansLine, {
                   plan: p.name,
                   planPrice: formatPrice(p.priceMonthly, plans.currency),
+                  planAnnual: planAnnual(p),
                   planBlurb: p.blurb,
                   ...planVars(p),
                 })}

@@ -19,7 +19,10 @@
       "deleteAccount": "https://fixitsanantonio.com/delete-account",
       "xtm": "https://xtm-construction.com",
       "appStore": null,
-      "playStore": null
+      "playStore": null,
+      "instagram": "https://www.instagram.com/xtmconstruction/",
+      "linkedin": "https://www.linkedin.com/in/john-narvaez-4090b9351/",
+      "youtube": "https://www.youtube.com/watch?v=WrjkfeO2IUc"
     },
     "features": {
       "crewMode": true,
@@ -30,11 +33,13 @@
     "scheduling": {
       "timezone": "America/Chicago",
       "workDays": [
+        0,
         1,
         2,
         3,
         4,
-        5
+        5,
+        6
       ],
       "daysAhead": 14,
       "windows": [
@@ -413,6 +418,10 @@
         "a": "No. It's a maintenance plan for the small repairs every home collects. Plan terms, visit limits and exclusions apply."
       },
       {
+        "q": "How much does a plan cost?",
+        "a": "Plans start at {price} a month, or you can pay for the year up front. Each plan card shows its yearly price, visits and limits. Work outside the plan is always quoted first, at {hourlyRate} an hour less your plan's discount."
+      },
+      {
         "q": "What counts as the small stuff?",
         "a": "Everything on the checklist: drips, clogs and water heater care, wall and paint touch-ups, fans, switches, outlets and detectors, gutters, dryer vents and AC filters, and doors and windows that stick."
       },
@@ -421,8 +430,12 @@
         "a": "An insured XTM Construction crew, licensed where the work requires it. The same crew that builds and remodels homes across San Antonio."
       },
       {
+        "q": "Is {brand} part of {operator}?",
+        "a": "Yes. {brand} is the home maintenance plan from {operator}, the San Antonio general contractor at xtm-construction.com. Same crew, same phone number: {phone}."
+      },
+      {
         "q": "How many visits do I get?",
-        "a": "It depends on your plan. [Visit limits by tier.]"
+        "a": "Every plan has seasonal visits, which we schedule with you, and repair visits for whatever comes up. Repair visits unlock a quarter at a time through your plan year, and one you don't use stays available until the year ends. The plan cards show how many visits each plan has and how long each one is. Questions? Call {phone}."
       },
       {
         "q": "What happens on the first visit?",
@@ -437,8 +450,12 @@
         "a": "If something we fixed fails within {days} days because of our work, we come back and fix it again at no charge."
       },
       {
+        "q": "How do I sign up?",
+        "a": "Tick what your home needs on the checklist, pick a plan, then sign the plan agreement on screen and pay online, monthly or yearly. Questions first? Call {phone}."
+      },
+      {
         "q": "Can I cancel?",
-        "a": "[Cancellation terms.]"
+        "a": "Yes. Cancel within {coolingOffDays} business days of signing for a full refund if we haven't done any work yet. After that, give us {cancelNoticeDays} days' notice: email {email} or call {phone}."
       }
     ]
   },
@@ -604,6 +621,8 @@
       "xtmSiteLink": "xtm-construction.com",
       "xtmServicesLink": "All XTM services",
       "area": "San Antonio, TX",
+      "followHeading": "Follow",
+      "appSoonNote": "Coming soon to the App Store and Google Play.",
       "termsLink": "Plan terms",
       "privacyLink": "Privacy policy",
       "deleteLink": "Delete account",
@@ -745,6 +764,17 @@
       "colSent": "Sent",
       "messageNewReply": "new reply",
       "messageSent": "sent",
+      "notifyHeading": "Notifications",
+      "notifyBody": "Get a heads-up on this device when a visit is booked, your crew is on the way, a quote or invoice is ready, or XTM replies.",
+      "notifyOn": "On for this device.",
+      "notifyTurnOn": "Turn on",
+      "notifyTurnOff": "Turn off",
+      "notifyBlocked": "Notifications are blocked for this site. Allow them in your browser’s site settings, then come back.",
+      "notifyInstall": "On iPhone and iPad, add this site to your Home Screen first: tap Share, then Add to Home Screen. Open it from there to turn on notifications.",
+      "notifyUnsupported": "This browser can’t show notifications. The XTM Home Plan app can.",
+      "notifyError": "Couldn’t turn on notifications. Try again.",
+      "notifyOffers": "Offers and news",
+      "notifyOffersHint": "Deals and news from XTM Home Plan. Off until you turn it on.",
       "deleteTitle": "Delete your account?",
       "deleteBody": "This deletes your login for xtm-construction.com, fixitsanantonio.com and the XTM Home Plan app. A Home Plan is canceled first, so you won't be charged again, and your details and Home Plan requests are removed. This can't be undone.",
       "deleteKeep": "Keep my account",
@@ -754,13 +784,13 @@
   "legal": {
     "backLabel": "Home Plan",
     "updatedLabel": "Last updated",
-    "plansLine": "**{plan}:** {planPrice} a month. {planMaintenance} seasonal visits a year of up to {planMaintenanceLabor} each, {planRepair} repair visits a year of up to {planLabor} each, a {planEmergency} emergency response target and {planDiscount} off work outside the plan.",
+    "plansLine": "**{plan}:** {planPrice} a month{planAnnual}. {planMaintenance} seasonal visits a year of up to {planMaintenanceLabor} each, {planRepair} repair visits a year of up to {planLabor} each, a {planEmergency} emergency response target and {planDiscount} off work outside the plan.",
     "terms": {
       "eyebrow": "Legal",
       "title": "Plan",
       "titleEm": "terms.",
       "summary": "How the {brand} plan works: what it covers, visits, billing, the guarantee and canceling.",
-      "updated": "December 10, 2026",
+      "updated": "December 11, 2026",
       "sections": [
         {
           "heading": "The plan",
@@ -768,7 +798,7 @@
         },
         {
           "heading": "Term and renewal",
-          "body": "Your plan starts on the date you sign up and runs for a first term of {termMonths} months. It renews automatically unless you or we cancel. We remind you in writing at least {renewalNoticeDays} days before each renewal, including any price change.\n\nYour first seasonal visit includes an inspection of your home. Anything already broken is quoted at your member rate, and repair visits start after it."
+          "body": "A monthly plan runs month to month: it starts on the date you sign up and renews each month. A yearly plan runs for {termMonths} months from the date you sign up and renews each year. Either renews automatically unless you or we cancel. We remind you in writing at least {renewalNoticeDays} days before a yearly plan renews, and before any price change takes effect.\n\nVisits are counted by plan year: the 12 months from the day your plan started, then each 12 months after. That's the same whether you pay monthly or yearly, and changing plans doesn't move it. If you change plans, the new plan's visits apply for the rest of that plan year, less the visits you've already used.\n\nYour first seasonal visit includes an inspection of your home. Anything already broken is quoted at your member rate, and repair visits start after it."
         },
         {
           "heading": "What's covered",
@@ -780,11 +810,11 @@
         },
         {
           "heading": "Fees and payment",
-          "body": "Your plan fee is billed in advance to the payment method you give us, on each billing date. If a payment fails, we let you know. If it isn't fixed within {graceDays} days, we may pause service until you're current. We can change the fee for a renewal term with at least {priceNoticeDays} days' written notice, and you can cancel before the new term starts. Applicable taxes are added where required."
+          "body": "You choose monthly or yearly billing when you start. Your plan fee is billed in advance to the payment method you give us: each month, or once a year up front for a yearly plan. If a payment fails, we let you know. If it isn't fixed within {graceDays} days, we may pause service until you're current. We can change the fee for a renewal term with at least {priceNoticeDays} days' written notice, and you can cancel before the new term starts. Until then, your price doesn't change. Applicable taxes are added where required."
         },
         {
           "heading": "Requests and visits",
-          "body": "Seasonal visits are scheduled with you. Repair visits unlock evenly through your plan year, a quarter at a time and rounded up, and a visit you don't use stays available until the plan year ends.\n\nRequest a fix in the app or call {phone}. Describe the problem and send photos if you can. We schedule routine visits as soon as a crew is free; weather, parts and crew availability can affect timing. For active leaks or electrical problems, we aim to respond within your plan's emergency response target. If there is fire, smoke, a gas smell or danger to anyone, call 911 first.\n\nYou or an adult you authorize must be home or give us safe access. If you cancel a visit with less than {lateCancelHours} hours' notice, or we can't get in, the visit may count against your plan or carry a {tripFee} trip fee."
+          "body": "Seasonal visits are scheduled with you. Repair visits unlock evenly through your plan year, a quarter at a time and rounded up, and a visit you don't use stays available until the plan year ends. A booked visit holds one of your visits; canceling it with at least {lateCancelHours} hours' notice gives it back. If you need a repair before your next one unlocks, or after your visits for the year are used, we quote it as work outside the plan, with your discount.\n\nRequest a fix in the app or call {phone}. Describe the problem and send photos if you can. We schedule routine visits as soon as a crew is free; weather, parts and crew availability can affect timing. For active leaks or electrical problems, we aim to respond within your plan's emergency response target. If there is fire, smoke, a gas smell or danger to anyone, call 911 first.\n\nYou or an adult you authorize must be home or give us safe access. If you cancel a visit with less than {lateCancelHours} hours' notice, or we can't get in, the visit may count against your plan or carry a {tripFee} trip fee."
         },
         {
           "heading": "Work outside the plan",
@@ -820,7 +850,7 @@
         },
         {
           "heading": "Your agreement",
-          "body": "These terms summarize the Home Maintenance Plan Agreement you sign when you start a plan, including its Schedule A. If anything here differs from your signed agreement, the agreement controls."
+          "body": "These terms, with your plan's numbers from Schedule A, are your Home Maintenance Plan Agreement. You sign it on the site or in the app before your first payment, by drawing your signature in black or blue ink or typing your name. The signed copy shows your plan, price, billing and term as they were that day, and you can see it in your account at any time. If you change plans, we ask you to sign for the new one.\n\nWhile your plan is open, the signature on your agreement is saved so you can approve quotes with it. We keep signed agreements after a plan ends, as the record of what was agreed."
         },
         {
           "heading": "Your account",

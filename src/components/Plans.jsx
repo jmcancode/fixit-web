@@ -5,28 +5,8 @@ import Icon from './Icon.jsx';
 import { useCopy } from '../lib/copy.js';
 import { formatPrice } from '../lib/format.js';
 import { reveal, SPRING } from '../lib/motion.jsx';
+import { specRows } from '../lib/planSpecs.js';
 import '../styles/plans.css';
-
-const num = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
-
-// Schedule A numbers on a plan card, in the agreement's order. A number the
-// owner left blank hides its row; a visit length left blank shows the count
-// alone. Emergency text ("Same day") shows instead of the hours.
-function specRows(tier, copy, t) {
-  const visits = (count, hours) =>
-    hours != null && copy.visitValue ? t(copy.visitValue, { count: num(count), hours: num(hours) }) : num(count);
-  const rows = [
-    [copy.maintenanceLabel, tier.maintenanceVisitsPerYear, (n) => visits(n, tier.maintenanceHoursPerVisit)],
-    [copy.repairLabel, tier.repairVisitsPerYear, (n) => visits(n, tier.laborHoursPerVisit)],
-    [
-      copy.emergencyLabel,
-      tier.emergencyResponseText || tier.emergencyResponseHours,
-      (n) => (tier.emergencyResponseText ? t(tier.emergencyResponseText) : t(copy.emergencyValue, { count: num(n) })),
-    ],
-    [copy.discountLabel, tier.outsideWorkDiscountPercent, (n) => t(copy.discountValue, { count: num(n) })],
-  ];
-  return rows.filter(([label, n]) => label && n != null && n !== '').map(([label, n, value]) => [t(label), value(n)]);
-}
 
 // Plan cards in XTM's card language: hairline border, 18px radius, the corner
 // glow and the lift on hover. Names, prices, the Schedule A numbers, limits,
@@ -53,17 +33,15 @@ export default function Plans() {
             // Older content has only a total; show it until the numbers exist.
             const legacyVisits =
               tier.maintenanceVisitsPerYear == null && tier.repairVisitsPerYear == null && tier.visitsPerYear != null;
+            // The blue top edge marks the featured plan only (Plus unless
+            // content says otherwise), so the cards don't all read as equal.
+            const featured = tier.featured != null ? tier.featured : tier.id === 'plus';
             return (
               <motion.li
                 key={tier.id}
-                className={`plan-card ${tier.available ? 'is-open' : ''}`}
+                className={`plan-card ${tier.available ? 'is-open' : ''} ${featured ? 'is-featured' : ''}`}
                 {...reveal(i * 0.1)}
               >
-                <div className="plan-top">
-                  <span className="plan-num">{String(i + 1).padStart(2, '0')}</span>
-                  {tier.available && <span className="plan-badge">{t(copy.openBadge)}</span>}
-                </div>
-
                 <div className="plan-head">
                   <h3 className="plan-name">{tier.name}</h3>
                   <p className="plan-blurb">{t(tier.blurb)}</p>

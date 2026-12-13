@@ -29,3 +29,4 @@ export function render(url) {
 // bundle (src/lib/seo.js reads JSON that only Vite resolves).
 export { headHtmlFor, routeList } from './lib/renderHead.js';
 export { ORIGIN } from './lib/seo.js';
+export { llmsTxt, llmsFullTxt } from './lib/llms.js';

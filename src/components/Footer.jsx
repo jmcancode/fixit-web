@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SectionLink from './SectionLink.jsx';
 import AppBand from './AppBand.jsx';
+import Icon from './Icon.jsx';
 import { useCopy } from '../lib/copy.js';
 import { telHref } from '../lib/format.js';
 import logo from '../assets/logo/logo.webp';
@@ -13,13 +14,22 @@ export default function Footer() {
   const { config, plans } = content;
   const { footer, nav } = copy;
   const { phone, email } = config.support;
+  // XTM's accounts; a link left blank in the admin drops its icon.
+  const socials = [
+    ['instagram', config.links.instagram, 'Instagram'],
+    ['linkedin', config.links.linkedin, 'LinkedIn'],
+    ['youtube', config.links.youtube, 'YouTube'],
+  ].filter(([, href]) => href);
 
   return (
     <footer className="footer">
       <AppBand />
       <div className="container footer-grid">
         <div className="footer-brand">
-          <img src={logo} alt={config.operatedBy} width="240" height="189" loading="lazy" />
+          {/* The mark goes to XTM Construction's own site, not back up this page. */}
+          <a className="footer-logo" href={config.links.xtm} target="_blank" rel="noopener">
+            <img src={logo} alt={config.operatedBy} width="240" height="189" loading="lazy" />
+          </a>
           <p>{t(footer.blurb)}</p>
         </div>
 
@@ -46,6 +56,18 @@ export default function Footer() {
               {t(footer.xtmServicesLink)}
             </a>
           </div>
+          {socials.length > 0 && (
+            <div className="footer-col">
+              <h2 className="footer-heading">{t(footer.followHeading)}</h2>
+              <div className="footer-socials">
+                {socials.map(([name, href, label]) => (
+                  <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={label}>
+                    <Icon name={name} size={18} strokeWidth={1.7} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
@@ -53,8 +75,10 @@ export default function Footer() {
         <Link to="/terms">{t(footer.termsLink)}</Link>
         <Link to="/privacy">{t(footer.privacyLink)}</Link>
         <Link to="/delete-account">{t(footer.deleteLink)}</Link>
-        <span className="footer-disclaimer">{t(plans.disclaimer)}</span>
       </nav>
+
+      {/* The plan disclaimer reads as a sentence, so it gets its own line. */}
+      <p className="container footer-disclaimer">{t(plans.disclaimer)}</p>
 
       <div className="container footer-bar">
         <span>{t(footer.rights)}</span>

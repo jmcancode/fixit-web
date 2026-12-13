@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Navigation from './Navigation.jsx';
 import Footer from './Footer.jsx';
 import Seo from './Seo.jsx';
@@ -9,9 +9,14 @@ import {
   scrollToSectionWhenReady,
   scrollToTop,
 } from '../lib/scroll.js';
+import { listenToWorker } from '../lib/webPush.js';
 
 export default function Layout() {
   const location = useLocation();
+  const navigate = useNavigate();
+
+  // A push clicked while the site is open: go to what it's about, no reload.
+  useEffect(() => listenToWorker({ onOpen: (url) => navigate(url) }), [navigate]);
 
   // Smooth scroll, same engine and settings as xtm-construction.com. Skipped for
   // anyone who asked the OS for reduced motion. Loaded after mount so it never

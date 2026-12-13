@@ -56,6 +56,16 @@ __________/ _____/ _/  _/ ____/ ____/:: :__________/ _______/ ____/  _____/
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    <!-- Installable app (PWA): the manifest, the home screen icon, and what
+         iPhone and iPad need to open it full screen. Push on those needs the
+         site added to the Home Screen first. public/sw.js does the rest. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Fix It" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
     <!-- Scroll reveals start hidden in the prerendered HTML and are shown by
          JavaScript as they enter the viewport. Without JavaScript, show
          everything at once. -->

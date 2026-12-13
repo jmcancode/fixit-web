@@ -30,6 +30,7 @@
   font-size: clamp(2.2rem, 5vw, 4rem);
   letter-spacing: -0.025em;
   color: var(--text);
+  padding-bottom: 1rem;
 }
 
 .services-track {
@@ -38,7 +39,8 @@
   display: flex;
   gap: 1.4rem;
   /* First card lines up with the heading above it. */
-  padding: 0 0 0 max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  padding: 0 0 0
+    max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
   will-change: transform;
 }
 
@@ -55,7 +57,9 @@
   gap: 1.2rem;
   position: relative;
   overflow: hidden;
-  transition: transform 0.4s var(--ease), border-color 0.3s ease,
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.3s ease,
     background 0.3s ease;
   box-shadow: var(--card-shadow);
 }
@@ -66,7 +70,11 @@
   width: 280px;
   height: 280px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.16), transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(var(--accent-rgb), 0.16),
+    transparent 70%
+  );
   opacity: 0;
   transition: opacity 0.45s ease;
   pointer-events: none;

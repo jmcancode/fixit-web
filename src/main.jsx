@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import App from './App.jsx';
 import { ContentProvider } from './lib/content.jsx';
+import { registerServiceWorker } from './lib/webPush.js';
 import './styles/index.css';
 
 const container = document.getElementById('root');
@@ -30,3 +31,8 @@ if (container.hasChildNodes()) {
 } else {
   ReactDOM.createRoot(container).render(tree);
 }
+
+// Offline page, install and web push (public/sw.js). After load, so it never
+// competes with the first paint.
+if (document.readyState === 'complete') registerServiceWorker();
+else window.addEventListener('load', registerServiceWorker, { once: true });

@@ -39,6 +39,11 @@ export const api = {
   contentStreamUrl: () => (BASE ? `${BASE}/content/stream` : null),
   // Member area. Each takes a fresh ID token from the signed-in user.
   me: (token) => request('/me', { token }).then((d) => d.user),
+  // This browser as a push device (src/lib/webPush.js), or forget it.
+  saveDevice: (token, id, body) =>
+    request(`/me/devices/${encodeURIComponent(id)}`, { method: 'PUT', body, token }).then((d) => d.device),
+  removeDevice: (token, id) =>
+    request(`/me/devices/${encodeURIComponent(id)}`, { method: 'DELETE', token }).then((d) => d.device),
   updateMe: (token, body) => request('/me', { method: 'PATCH', body, token }).then((d) => d.user),
   myRequests: (token) => request('/me/requests', { token }).then((d) => d.requests || []),
   // Stripe's billing portal; it sends the member back to `returnUrl`.
@@ -67,7 +72,23 @@ export const api = {
   deleteMe: (token) => request('/me', { method: 'DELETE', token }),
   // Quotes and invoices the crew sent. Invoices are paid on Stripe's page.
   myDocuments: (token) => request('/me/documents', { token }),
-  approveQuote: (token, id) => request(`/me/estimates/${encodeURIComponent(id)}/approve`, { method: 'POST', token }),
+  // body: { useSavedSignature: true } or { signature, signerName }.
+  approveQuote: (token, id, body = {}) =>
+    request(`/me/estimates/${encodeURIComponent(id)}/approve`, { method: 'POST', body, token }),
+  // The Home Maintenance Plan Agreement: the member's state (current
+  // agreement, saved signature, needsSignature), the text to read before
+  // signing, signing it, and one signed copy.
+  myAgreement: (token) => request('/me/agreement', { token, cache: 'no-store' }),
+  agreementPreview: (token, { plan, interval } = {}) => {
+    const q = new URLSearchParams();
+    if (plan) q.set('plan', plan);
+    if (interval) q.set('interval', interval);
+    const qs = q.toString();
+    return request(`/me/agreement/preview${qs ? `?${qs}` : ''}`, { token, cache: 'no-store' });
+  },
+  signAgreement: (token, body) => request('/me/agreement', { method: 'POST', body: { platform: 'web', ...body }, token }),
+  agreement: (token, id) =>
+    request(`/me/agreements/${encodeURIComponent(id)}`, { token, cache: 'no-store' }).then((d) => d.agreement),
   declineQuote: (token, id, reason) =>
     request(`/me/estimates/${encodeURIComponent(id)}/decline`, {
       method: 'POST',

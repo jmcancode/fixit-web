@@ -9,6 +9,9 @@ import RequestModal from './RequestModal.jsx';
 import ThreadModal from './ThreadModal.jsx';
 import DeleteDialog from './DeleteDialog.jsx';
 import AccountDocuments from './AccountDocuments.jsx';
+import PushSettings from './PushSettings.jsx';
+import { listenToWorker } from '../../lib/webPush.js';
+import { SignAgreement, ViewAgreement } from '../signing/AgreementModal.jsx';
 import '../../styles/dash.css';
 
 // What a signed-in member sees. It's the same account and the same business as
@@ -39,7 +42,7 @@ const longDate = (iso) =>
 export default function MemberHome({ session }) {
   const { t, copy } = useCopy();
   const a = copy.account;
-  const [state, setState] = useState({ status: 'loading', me: null, fixes: [], projects: [], messages: [] });
+  const [state, setState] = useState({ status: 'loading', me: null, fixes: [], projects: [], messages: [], agreement: null });
   const [requestOpen, setRequestOpen] = useState(false);
   const [activeMessage, setActiveMessage] = useState(null);
   const [params, setParams] = useSearchParams();
@@ -65,11 +68,13 @@ export default function MemberHome({ session }) {
     }
     return api.myDocuments(await u.getIdToken(force));
   }, [session.user]);
-  const approveQuote = useCallback(async (id) => api.approveQuote(await token(), id), [token]);
+  const approveQuote = useCallback(async (id, signed) => api.approveQuote(await token(), id, signed), [token]);
   const declineQuote = useCallback(async (id, reason) => api.declineQuote(await token(), id, reason), [token]);
 
+  // Clear the one-time params, but keep ?message= until its thread is open.
   useEffect(() => {
-    if ([...params.keys()].length) setParams({}, { replace: true });
+    const keep = params.get('message');
+    if ([...params.keys()].some((k) => k !== 'message')) setParams(keep ? { message: keep } : {}, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -114,13 +119,14 @@ export default function MemberHome({ session }) {
       const tk = await token();
       // The profile and plan are the page; the XTM side can fail on its own
       // without hiding the rest.
-      const [me, fixes, projects, messages] = await Promise.all([
+      const [me, fixes, projects, messages, agreement] = await Promise.all([
         api.me(tk),
         api.myRequests(tk).catch(() => []),
         api.myProjects(tk).catch(() => []),
         api.myMessages(tk).catch(() => []),
+        api.myAgreement(tk).catch(() => null),
       ]);
-      setState({ status: 'ready', me, fixes, projects, messages });
+      setState({ status: 'ready', me, fixes, projects, messages, agreement });
     } catch {
       setState((s) => ({ ...s, status: 'error' }));
     }
@@ -129,6 +135,18 @@ export default function MemberHome({ session }) {
   useEffect(() => {
     load();
   }, [load]);
+
+  // A push landed while the page is open: show what changed.
+  useEffect(() => listenToWorker({ onPush: () => load() }), [load]);
+
+  // ?message=: a clicked "XTM replied" push opens that conversation.
+  const wantedMessage = params.get('message');
+  useEffect(() => {
+    if (!wantedMessage || state.status !== 'ready') return;
+    const m = state.messages.find((x) => x.id === wantedMessage);
+    if (m) setActiveMessage(m);
+    setParams({}, { replace: true });
+  }, [wantedMessage, state.status, state.messages, setParams]);
 
   const me = state.me;
   const rows = mergeRows(state.projects, state.fixes);
@@ -191,7 +209,14 @@ export default function MemberHome({ session }) {
             <Stat label={t(a.statTotal)} value={stats.total} />
           </div>
 
-          <HomePlan me={me} token={token} wanted={wanted} arrival={arrival} />
+          <HomePlan
+            me={me}
+            token={token}
+            wanted={wanted}
+            arrival={arrival}
+            agreement={state.agreement}
+            onAgreement={(agreement) => setState((s) => ({ ...s, agreement }))}
+          />
 
           <section className="dash-section" aria-labelledby="dash-requests-h">
             <div className="dash-section-head">
@@ -248,6 +273,8 @@ export default function MemberHome({ session }) {
             approve={approveQuote}
             decline={declineQuote}
             verify={session.verifyEmail}
+            savedSignature={state.agreement?.signature || null}
+            signerName={fullName(me)}
           />
 
           <section className="dash-section" aria-labelledby="dash-messages-h">
@@ -289,6 +316,8 @@ export default function MemberHome({ session }) {
             )}
           </section>
 
+          <PushSettings me={me} token={token} onSaved={(next) => setState((s) => ({ ...s, me: next }))} />
+
           <Details me={me} token={token} onSaved={(next) => setState((s) => ({ ...s, me: next }))} />
 
           <DeleteDialog token={token} signOut={session.signOut} />
@@ -314,8 +343,66 @@ export default function MemberHome({ session }) {
   );
 }
 
+const fullName = (me) => {
+  const { firstName, lastName } = nameParts(me);
+  return [firstName, lastName].filter(Boolean).join(' ') || me?.displayName || '';
+};
+
+// The plan agreement under the plan card: a member who hasn't signed for the
+// plan they're on is asked to (their plan keeps working meanwhile); a signed
+// one opens to read, print or save as a PDF.
+function AgreementRow({ me, token, agreement, onAgreement }) {
+  const [signing, setSigning] = useState(false);
+  const [viewing, setViewing] = useState(false);
+  if (!agreement) return null;
+  const current = agreement.agreement;
+  const reload = async () => onAgreement(await api.myAgreement(await token()).catch(() => agreement));
+
+  return (
+    <>
+      {agreement.needsSignature ? (
+        <div className="agr-card agr-card--ask">
+          <p>
+            <strong>Sign your plan agreement</strong>
+            {current
+              ? 'Your plan changed, so the agreement needs your signature for the new one. It takes a minute.'
+              : 'Your plan needs a signed agreement on file. It takes a minute, and your plan keeps working meanwhile.'}
+          </p>
+          <button type="button" className="dash-cta" onClick={() => setSigning(true)}>
+            Read and sign
+          </button>
+        </div>
+      ) : current ? (
+        <div className="agr-card">
+          <p>
+            <strong>Plan agreement</strong>
+            Signed {longDate(current.signedAt)} by {current.signerName}
+          </p>
+          <button type="button" className="dash-ghost" onClick={() => setViewing(true)}>
+            View
+          </button>
+        </div>
+      ) : null}
+
+      <SignAgreement
+        open={signing}
+        onClose={() => setSigning(false)}
+        load={async () => api.agreementPreview(await token())}
+        submit={async (signed) => api.signAgreement(await token(), signed)}
+        onSigned={async () => {
+          setSigning(false);
+          await reload();
+        }}
+        defaultName={fullName(me)}
+        lead="Read it, then sign at the bottom."
+      />
+      <ViewAgreement open={viewing} onClose={() => setViewing(false)} load={async () => api.agreement(await token(), current.id)} />
+    </>
+  );
+}
+
 // The XTM Home Plan card. With no plan it holds the web sign-up.
-function HomePlan({ me, token, wanted, arrival }) {
+function HomePlan({ me, token, wanted, arrival, agreement, onAgreement }) {
   const { t, copy, content } = useCopy();
   const a = copy.account;
   const [busy, setBusy] = useState(false);
@@ -356,7 +443,7 @@ function HomePlan({ me, token, wanted, arrival }) {
           <span className="dash-plan-name">{t(a.noPlanTitle)}</span>
         </div>
         <div className="dash-plan-join">
-          <JoinPlan token={token} initialPlan={wanted?.plan} initialInterval={wanted?.interval} />
+          <JoinPlan token={token} initialPlan={wanted?.plan} initialInterval={wanted?.interval} signerName={fullName(me)} />
         </div>
       </div>
     );
@@ -393,6 +480,7 @@ function HomePlan({ me, token, wanted, arrival }) {
         <h2 id="dash-plan-h">{t(a.homePlanHeading)}</h2>
       </div>
       {body}
+      {!ended && <AgreementRow me={me} token={token} agreement={agreement} onAgreement={onAgreement} />}
     </section>
   );
 }

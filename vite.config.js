@@ -3,6 +3,11 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  // The build date, for dateModified in the structured data (src/lib/seo.js).
+  // Defined here so the client and the server bundle get the same value.
+  define: {
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+  },
   server: { port: 3000, open: false },
   build: {
     rollupOptions: {

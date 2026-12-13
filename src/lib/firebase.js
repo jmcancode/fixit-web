@@ -1,5 +1,6 @@
-// Firebase Auth for the member area, and nothing else. It loads on demand from
-// /account, so the landing page never downloads it.
+// Firebase Auth for the member area, and Messaging for web push (the token
+// only; fixit-server sends). Both load on demand from /account, so the landing
+// page never downloads them.
 //
 // Same Firebase project as the Fix It app and xtm-construction.com
 // (xtm-construction), so members sign in here with the account they already
@@ -11,6 +12,8 @@ const config = {
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  // Web push needs the sender id to get a token.
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
 };
 
 export const authConfigured = Boolean(config.apiKey && config.authDomain && config.projectId);
@@ -59,3 +62,10 @@ export const setMemberHint = (on) => {
     // Storage blocked: the header just keeps saying Sign in.
   }
 };
+
+/** The Firebase app, for Messaging. Same instance Auth uses. */
+export async function loadApp() {
+  await loadAuth();
+  const { getApps } = await import('firebase/app');
+  return getApps()[0];
+}

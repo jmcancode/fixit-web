@@ -77,39 +77,13 @@
 .plan-card.is-open {
   border-color: rgba(var(--accent-rgb), 0.45);
 }
-.plan-card.is-open::after {
+/* Only the featured plan gets the blue top rule. */
+.plan-card.is-featured::after {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
   height: 2px;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
-}
-
-.plan-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 26px;
-}
-.plan-num {
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.18em;
-  color: var(--accent-ink);
-  font-weight: 600;
-}
-.plan-badge {
-  display: inline-flex;
-  align-items: center;
-  height: 24px;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: var(--accent-2);
-  color: #0b0d10;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .plan-head {

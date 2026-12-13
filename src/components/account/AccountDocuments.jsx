@@ -1,15 +1,22 @@
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { isComplete } from "../../lib/signature.js";
+import SignaturePad from "../signing/SignaturePad.jsx";
+import SignatureView from "../signing/SignatureView.jsx";
 
 // Quotes and invoices on the customer's dashboard, the same on
 // xtm-construction.com/dashboard and fixitsanantonio.com/account (copied from
 // xtmcon-web/src/components/AccountDocuments.jsx: change both).
 // A quote waiting on them opens to approve (its invoice comes right back,
 // ready to pay) or decline. An invoice opens Stripe's secure page to pay, or
-// the receipt once paid. Each site passes its own calls in:
+// the receipt once paid; a refund shows under its amount. Each site passes its
+// own calls in:
 //   load()    -> { quotes, invoices, verifyToSee }
-//   approve(id) -> { quote, invoice }
+//   approve(id, signed) -> { quote, invoice }, signed being
+//             { useSavedSignature: true } or { signature, signerName }
+//   savedSignature  { signature, signerName } from the plan agreement, or null
+//   signerName      the name a new signature starts with
 //   decline(id, reason) -> { quote }
 //   verify()  -> sends the email-verification email (Firebase)
 
@@ -19,10 +26,19 @@ const day = (iso) =>
 
 const STATUS = {
   quote: { sent: ["waiting on you", "tone-new"], declined: ["declined", "tone-muted"], approved: ["approved", "tone-done"] },
-  invoice: { open: ["due", "tone-new"], paid: ["paid", "tone-done"], uncollectible: ["closed", "tone-muted"] },
+  invoice: {
+    open: ["due", "tone-new"],
+    paid: ["paid", "tone-done"],
+    refunded: ["refunded", "tone-muted"],
+    uncollectible: ["closed", "tone-muted"],
+  },
 };
+const statusOf = (d) =>
+  d.kind === "invoice" && d.status === "paid" && d.refunded > 0
+    ? ["part refunded", "tone-done"]
+    : STATUS[d.kind][d.status] || [d.status, "tone-muted"];
 
-const AccountDocuments = ({ load, approve, decline, verify }) => {
+const AccountDocuments = ({ load, approve, decline, verify, savedSignature = null, signerName = "" }) => {
   const [state, setState] = useState({ ready: false, quotes: [], invoices: [], verifyToSee: 0, error: "" });
   const [open, setOpen] = useState(null);
   const [verifySent, setVerifySent] = useState(false);
@@ -91,15 +107,24 @@ const AccountDocuments = ({ load, approve, decline, verify }) => {
             <span aria-hidden="true" />
           </div>
           {rows.map((d) => {
-            const [label, tone] = STATUS[d.kind][d.status] || [d.status, "tone-muted"];
+            const [label, tone] = statusOf(d);
             return (
               <div key={`${d.kind}-${d.id}`} className="dash-row">
                 <span className="dash-cell-strong">
                   {d.kind === "quote" ? `Quote ${d.number}` : `Invoice${d.number ? ` ${d.number}` : ""}`}
                   <small>{d.title}</small>
                 </span>
-                <span>{usd(d.total)}</span>
-                <span className="dash-cell-muted">{d.kind === "invoice" && d.status === "paid" ? `Paid ${day(d.paidAt)}` : day(d.sentAt)}</span>
+                {d.kind === "invoice" && d.refunded > 0 ? (
+                  <span className="dash-cell-strong">
+                    {usd(d.total)}
+                    <small>{usd(d.refunded)} refunded</small>
+                  </span>
+                ) : (
+                  <span>{usd(d.total)}</span>
+                )}
+                <span className="dash-cell-muted">
+                  {d.kind === "invoice" && (d.status === "paid" || d.status === "refunded") && d.paidAt ? `Paid ${day(d.paidAt)}` : day(d.sentAt)}
+                </span>
                 <span>
                   <span className={`dash-tag ${tone}`}>{label}</span>
                 </span>
@@ -130,17 +155,24 @@ const AccountDocuments = ({ load, approve, decline, verify }) => {
         approve={approve}
         decline={decline}
         onChanged={refresh}
+        savedSignature={savedSignature}
+        signerName={signerName}
       />
     </section>
   );
 };
 
-const QuoteModal = ({ quote, onClose, approve, decline, onChanged }) => {
+const QuoteModal = ({ quote, onClose, approve, decline, onChanged, savedSignature, signerName }) => {
   const [step, setStep] = useState("review"); // review | declining | approved | declined
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [invoice, setInvoice] = useState(null);
+  // Approving is signed: with the saved signature from the plan agreement, or
+  // one drawn or typed here.
+  const [useSaved, setUseSaved] = useState(Boolean(savedSignature));
+  const [sig, setSig] = useState(null);
+  const [name, setName] = useState(signerName);
 
   useEffect(() => {
     if (!quote) return undefined;
@@ -148,6 +180,9 @@ const QuoteModal = ({ quote, onClose, approve, decline, onChanged }) => {
     setReason("");
     setError("");
     setInvoice(null);
+    setUseSaved(Boolean(savedSignature));
+    setSig(null);
+    setName(signerName);
     const onKey = (e) => e.key === "Escape" && !busy && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -249,6 +284,46 @@ const QuoteModal = ({ quote, onClose, approve, decline, onChanged }) => {
               </table>
               {quote.note && <p className="doc-note">{quote.note}</p>}
 
+              {step === "review" && quote.status === "sent" && (
+                <div className="sig-approve">
+                  <h3>Sign to approve</h3>
+                  {useSaved && savedSignature ? (
+                    <>
+                      <p>The signature from your plan agreement goes on this approval.</p>
+                      <div className="sig-paper sig-paper--static">
+                        <SignatureView signature={savedSignature.signature} />
+                        <span className="sig-line" aria-hidden="true" />
+                      </div>
+                      <button type="button" className="sig-link" onClick={() => setUseSaved(false)}>
+                        Sign a different way
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <label className="dash-field">
+                        <span>Your full name</span>
+                        <input type="text" autoComplete="name" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
+                      </label>
+                      <SignaturePad value={sig} onChange={setSig} typedName={name.trim()} />
+                      {savedSignature && (
+                        <button type="button" className="sig-link" onClick={() => setUseSaved(true)}>
+                          Use my saved signature
+                        </button>
+                      )}
+                    </>
+                  )}
+                </div>
+              )}
+              {quote.status === "approved" && quote.signature && step === "review" && (
+                <div className="sig-approve">
+                  <h3>Signed by {quote.signedBy}</h3>
+                  <div className="sig-paper sig-paper--static">
+                    <SignatureView signature={quote.signature} />
+                    <span className="sig-line" aria-hidden="true" />
+                  </div>
+                </div>
+              )}
+
               {step === "declining" && (
                 <label className="dash-field doc-reason">
                   <span>Anything we should know? (optional)</span>
@@ -282,7 +357,21 @@ const QuoteModal = ({ quote, onClose, approve, decline, onChanged }) => {
                   <button type="button" className="modal-ghost" onClick={() => setStep("declining")} disabled={busy}>
                     Decline
                   </button>
-                  <button type="button" className="modal-primary" onClick={() => run(() => approve(quote.id), "approved")} disabled={busy}>
+                  <button
+                    type="button"
+                    className="modal-primary"
+                    onClick={() =>
+                      run(
+                        () =>
+                          approve(
+                            quote.id,
+                            useSaved && savedSignature ? { useSavedSignature: true } : { signature: sig, signerName: name.trim() },
+                          ),
+                        "approved",
+                      )
+                    }
+                    disabled={busy || !(useSaved && savedSignature) && !(isComplete(sig) && name.trim().length >= 2)}
+                  >
                     {busy ? "Approving…" : `Approve ${usd(quote.total)}`}
                   </button>
                 </>

@@ -35,7 +35,7 @@ if (!existsSync(ssrEntry)) {
   fail(`missing ${path.relative(root, ssrEntry)} — run the SSR build first (npm run build:ssr).`);
 }
 
-const { render, headHtmlFor, routeList, ORIGIN } = await import(
+const { render, headHtmlFor, routeList, ORIGIN, llmsTxt, llmsFullTxt } = await import(
   /* @vite-ignore */ `file://${ssrEntry}`
 );
 
@@ -108,12 +108,31 @@ ${indexable
 `;
 await writeFile(path.join(distDir, 'sitemap.xml'), sitemap, 'utf8');
 
+// --- llms.txt ----------------------------------------------------------------
+// The site in plain Markdown for AI assistants, from the same content snapshot
+// as the pages (src/lib/llms.js). A file that came out short means content is
+// missing, so it fails the build the same way an empty page does.
+const llms = llmsTxt();
+const llmsFull = llmsFullTxt();
+for (const [name, text, min] of [
+  ['llms.txt', llms, 2000],
+  ['llms-full.txt', llmsFull, 6000],
+]) {
+  if (text.length < min) fail(`${name} came out at ${text.length} characters. Is the content snapshot complete?`);
+  // An unknown {token} is a typo in the admin copy. The page shows it too, so
+  // flag it here rather than stop the deploy.
+  const typo = text.match(/\{\w+\}/);
+  if (typo) console.warn(`\n  note: ${name} has an unfilled ${typo[0]}. Check that token in the admin copy.`);
+  await writeFile(path.join(distDir, name), text, 'utf8');
+}
+
 // The SSR bundle is a build artifact, not something to deploy.
 await rm(path.join(root, 'dist-ssr'), { recursive: true, force: true });
 
 const thin = results.filter((r) => r.text < 900);
 console.log(`\n  prerendered ${results.length} routes + 404.html`);
-console.log(`  sitemap.xml written with ${indexable.length} urls\n`);
+console.log(`  sitemap.xml written with ${indexable.length} urls`);
+console.log(`  llms.txt (${llms.length} chars) and llms-full.txt (${llmsFull.length} chars) written\n`);
 for (const r of results) {
   console.log(`    ${r.path.padEnd(38)} ${String(r.text).padStart(6)} chars of text`);
 }
